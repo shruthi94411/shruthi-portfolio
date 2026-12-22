@@ -19,12 +19,20 @@ The single source of truth for how this portfolio looks. Every design skill in
   educator with an engineer's rigour and a designer's eye, and make it easy to
   contact her or download the PDF.
 
-## 2. Vibe words [decide]
+## 2. Direction: "Exercise book"
 
-Pick 2–3 words. Each one should rule something out.
+The page is an Indian school ruled notebook: cool white paper, faint blue ruling,
+a red margin rule, and royal-blue fountain-pen ink. The left margin holds real
+information (dates, places, schools). Handwriting appears only as a few red-pen
+annotations and her signature.
 
-- _e.g. "lab notebook", "quiet", "tactile"_
-- …
+Vibe words:
+- **Ruled.** Everything sits on a grid and a margin. Rules out free-floating
+  blobs and stickers.
+- **Legible.** The text face was designed for low-vision readers, which matches
+  her inclusive-education work. Rules out decorative display type for body text.
+- **Hand-marked.** At most three handwritten marks on the page. Rules out
+  handwriting fonts used for whole headings.
 
 ## 3. Reference anchors [decide]
 
@@ -33,7 +41,9 @@ from each one. Adjectives alone produce generic output.
 
 | Reference | Take from it | Do not take |
 |-----------|--------------|-------------|
-| …         | …            | …           |
+| Classmate / Camlin school exercise books | Red double margin rule, faint blue ruling, royal-blue ink | Cartoon covers and brand marks |
+| A teacher's red-pen marking | Sparse margin notes, one underline that draws itself | Grades, crosses, corrections |
+| Braille Institute's Atkinson Hyperlegible specimen | Strong weight contrast in one family, generous spacing | — |
 
 ## 4. Banned defaults (hard rules)
 
@@ -78,34 +88,60 @@ Put these in `:root` at the top of `style.css`. Use named, semantic tokens only.
 No raw hex values in rules.
 
 ```
-Color   (4–6 named values)
-  --paper:   #……   page background
-  --ink:     #……   body text
-  --ink-2:   #……   secondary text
-  --accent:  #……   the one accent, used sparingly
-  --…
+Color
+  --paper:   #F6F8FB   cool exercise-book white
+  --rule:    #DCE4F0   faint blue ruling, hairlines
+  --ink:     #161E33   blue-black body text
+  --pencil:  #4F5870   secondary text, margin facts
+  --blue:    #1F33A6   royal fountain-pen ink: display type, links
+  --red:     #C42A37   margin rule and red-pen notes only (contrast 5.1:1)
 
 Type
-  display: <family>, <weights>   role: name, section heads
-  text:    <family>, <weights>   role: body, UI
-  scale:   e.g. 1.333 (perfect fourth) or a hand-set list of steps
-  measure: 60–72ch body
+  text + display: "Atkinson Hyperlegible Next", 200–800. Display is 800 with
+                  tight tracking; lede text is 300.
+  hand:           "Kalam" 400/700 (Indian Type Foundry). Red-pen notes and the
+                  signature only.
+  scale:          16 · 18 (body) · 22 · 28 · 40 · 64 · 104–160 (name)
+  measure:        62ch body
 
-Space    4px base; steps 4, 8, 12, 16, 24, 32, 48, 72, 112, 160
-Radius   at most 2 values, with a reason for each
-Motion   one easing curve, one duration scale; honour prefers-reduced-motion
+Space    8px base; ruling pitch 32px (= body line-height 2rem)
+Radius   0 everywhere (it is paper), except the photo: none either
+Motion   one moment: the red-pen underline under the name draws once on load.
+         Everything else is static. Reduced motion shows it already drawn.
 ```
 
 ## 6. Layout concept [decide]
 
 Write one sentence plus an ASCII wireframe for the hero and for one case study.
 
+Two columns on every section: a 200px margin on the left of a red double rule,
+and the page column on the right. Content is left-aligned and ragged-right.
+
 ```
-HERO
-+---------------------------------------------+
-|                                             |
-+---------------------------------------------+
+HERO (desktop)
++------------+|+-------------------------------------------------+
+| Shruthi A. ||  About  Experience  Skills  Approach   Contact   |
+|            ||                                                 |
+| Bangalore  ||  Shruthi                              +-------+ |
+|            ||  Arogyaswamy                          | photo | |
+| (red pen:  ||  ~~~~~~~~~~~~ (red underline draws)   |       | |
+|  "science  ||                                       +-------+ |
+|  & maths") ||  Engineer, then teacher. Now designing how      |
+|            ||  children learn science and mathematics.        |
+| 2019–23    ||  B.Tech ECE, BVRIT Hyderabad                    |
+| 1 year     ||  Pre-primary teacher, Footprints                |
+| now        ||  B.Ed, CHRIST University                        |
++------------+|+-------------------------------------------------+
+
+EXPERIENCE ENTRY
+| Phase 1    ||  B.Ed teaching internship                       |
+| Grades 6–9 ||  Pre-service educator, science & maths          |
+| Bengaluru  ||  paragraph … bullets …                          |
+|            ||  Focus: Differentiated instruction, …           |
 ```
+
+On mobile the margin collapses to a narrow red rule on the left, and margin
+facts move above each entry as a small pencil-grey line.
 
 ## 7. Quality floor (always)
 
@@ -121,3 +157,6 @@ HERO
 | Date | Decision | Why |
 |------|----------|-----|
 | 2026-12-22 | Design skills and this brief added; the old storybook look is retired as a default | It matched the generated-page clichés listed in §4 |
+| 2026-12-22 | Direction "Exercise book" chosen over "Schematic" and "Chalkboard" | Schematic was a gimmick about her past; chalkboard is the default teacher look; the notebook is her daily material and puts the margin to real use |
+| 2026-12-22 | Removed marquee, counters, floating tags, confetti, custom cursor, tilt, magnetic buttons | Banned in §4; none of them carried information |
+| 2026-12-22 | Tag pills replaced by one "Focus:" line per entry | Up to ten pills per entry read as noise |
