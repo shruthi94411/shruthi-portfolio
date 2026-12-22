@@ -3,816 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shruthi Arogyaswamy — Educator &amp; Designer</title>
-  <meta name="description" content="B.Ed student, Science &amp; Mathematics educator, and UX/UI designer crafting curiosity-driven learning experiences." />
-  <link rel="stylesheet" href="style.css" />
+  <title>Shruthi Arogyaswamy: science and mathematics educator, designer</title>
+  <meta name="description" content="Electronics engineer turned science and mathematics educator, B.Ed student at CHRIST University, and UX/UI designer, based in Bangalore." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ICON SPRITE (hand-drawn duotone) -->
-  <svg class="svg-sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-masks" viewBox="0 0 24 24">
-        <path d="M2.6 5.6 C 2 9, 2 14, 4 17 C 5.5 19, 8 19, 9.5 17 C 11.5 14, 11.5 9, 11 5.6 C 10.4 4, 3.2 4 2.6 5.6 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <circle cx="5" cy="9.5" r="0.85" fill="currentColor"/>
-        <circle cx="8.6" cy="9.5" r="0.85" fill="currentColor"/>
-        <path d="M5.2 13.2 Q 6.8 14.6, 8.4 13.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M13 8.6 C 12.4 12, 12.4 17, 14.5 20 C 16 22, 18.5 22, 20 20 C 22 17, 22 12, 21.4 8.6 C 20.8 7, 13.6 7, 13 8.6 Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <circle cx="15.5" cy="12.5" r="0.85" fill="currentColor"/>
-        <circle cx="19.1" cy="12.5" r="0.85" fill="currentColor"/>
-        <path d="M15.5 17 Q 17.3 15.4, 19.1 17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-      </symbol>
+  <header class="masthead row">
+    <a class="margin masthead-name" href="#top">Shruthi Arogyaswamy</a>
+    <nav class="page" aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-      <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 3 h6"/>
-        <path d="M10 3 v6 L4.8 18.2 C 3.8 20, 5 21, 7 21 h10 C 19 21, 20.2 20, 19.2 18.2 L14 9 V 3"/>
-        <path d="M6.4 14.5 C 9 13, 12 16, 17 14.2 L 19.2 18.2 C 20.2 20, 19 21, 17 21 H 7 C 5 21, 3.8 20, 4.8 18.2 Z" fill="currentColor" fill-opacity="0.18" stroke="none"/>
-        <circle cx="9" cy="17" r="0.7" fill="currentColor"/>
-        <circle cx="13" cy="15.5" r="0.9" fill="currentColor"/>
-        <circle cx="16" cy="18" r="0.6" fill="currentColor"/>
-      </symbol>
+  <main id="main">
 
-      <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3 C 6.5 3, 2 6.8, 2 11.5 C 2 16.2, 6.5 21, 12 21 C 13.4 21, 13.8 19.7, 13 18.8 C 12.5 18.2, 12.5 17.2, 13.1 16.7 C 13.7 16.2, 15 16.3, 16 16.3 C 19 16.3, 22 14.5, 22 11 C 22 6.6, 17.5 3, 12 3 Z" fill="currentColor" fill-opacity="0.14"/>
-        <circle cx="6.6" cy="10.2" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="10.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" opacity="0.7"/>
-        <circle cx="14.6" cy="6.8" r="1.2" fill="currentColor" stroke="none" opacity="0.85"/>
-        <circle cx="17.6" cy="10.6" r="1.2" fill="currentColor" stroke="none" opacity="0.55"/>
-      </symbol>
-
-      <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21 V 11"/>
-        <path d="M12 14 C 10 12.2, 7 11.4, 4 12.4 C 4 16, 7 18, 12 17.4 Z" fill="currentColor" fill-opacity="0.2"/>
-        <path d="M12 11 C 14 9.2, 17 8.4, 20 9.4 C 20 13, 17 15, 12 14.4 Z" fill="currentColor" fill-opacity="0.2"/>
-        <path d="M5 21 H 19"/>
-      </symbol>
-
-      <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3 C 8.4 3, 5.6 6, 5.6 9.4 C 5.6 11.6, 6.8 13.2, 8.4 14.4 V 17 H 15.6 V 14.4 C 17.2 13.2, 18.4 11.6, 18.4 9.4 C 18.4 6, 15.6 3, 12 3 Z" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M9.5 19.4 H 14.5"/>
-        <path d="M10.5 21.5 H 13.5"/>
-        <path d="M3 9.4 H 4.4 M19.6 9.4 H 21 M5.5 4.5 L 6.5 5.5 M18.5 4.5 L 17.5 5.5 M12 1 V 2"/>
-      </symbol>
-
-      <symbol id="i-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="6" cy="8" r="2.4" fill="currentColor" fill-opacity="0.2"/>
-        <circle cx="12" cy="5.4" r="2.4" fill="currentColor" fill-opacity="0.2"/>
-        <circle cx="18" cy="8" r="2.4" fill="currentColor" fill-opacity="0.2"/>
-        <circle cx="9" cy="17" r="2.4" fill="currentColor" fill-opacity="0.2"/>
-        <circle cx="15" cy="17" r="2.4" fill="currentColor" fill-opacity="0.2"/>
-        <path d="M7.6 9.4 L 10.4 6.6 M13.6 6.6 L 16.4 9.4 M16.6 10.6 L 14.4 15 M9.6 15 L 7.4 10.6 M11 18 H 13"/>
-      </symbol>
-
-      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 20.5 C 12 20.5, 3 14.2, 3 8.6 C 3 6, 5 4, 7.5 4 C 9.5 4, 11 5.4, 12 7 C 13 5.4, 14.5 4, 16.5 4 C 19 4, 21 6, 21 8.6 C 21 14.2, 12 20.5, 12 20.5 Z" fill="currentColor" fill-opacity="0.22"/>
-        <path d="M19 13.6 L 19.8 12.6 L 20.6 13.6 L 19.8 14.6 Z" fill="currentColor" stroke="none"/>
-        <path d="M5.2 5 L 5.8 4.4 L 6.4 5 L 5.8 5.6 Z" fill="currentColor" stroke="none"/>
-      </symbol>
-
-      <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21.4 2.6 L 2 11 L 9 13.5 L 11.5 21.4 Z" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M9 13.5 L 21.4 2.6"/>
-        <path d="M9 13.5 L 11.5 17"/>
-      </symbol>
-
-      <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 9.4 L 12 4.4 L 22 9.4 L 12 14.4 Z" fill="currentColor" fill-opacity="0.2"/>
-        <path d="M6.5 11.6 V 16 C 6.5 17.8, 9.2 18.8, 12 18.8 C 14.8 18.8, 17.5 17.8, 17.5 16 V 11.6"/>
-        <path d="M22 9.4 V 13.4"/>
-        <circle cx="22" cy="14.2" r="0.9" fill="currentColor" stroke="none"/>
-      </symbol>
-
-      <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 11 L 12 4 L 21 11 V 20 H 3 Z" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M9 20 V 14 H 15 V 20"/>
-        <path d="M12 4 V 2 H 16 V 4.4"/>
-        <circle cx="12" cy="11" r="0.9" fill="currentColor" stroke="none"/>
-      </symbol>
-
-      <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 3 L 11 17 L 12.8 12 L 17 10.6 Z" fill="currentColor" fill-opacity="0.2"/>
-        <path d="M13.6 13.4 L 21 20.8"/>
-        <path d="M16 19 L 18.4 21.4 L 20.8 19"/>
-      </symbol>
-
-      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2 C 7.4 2, 4 5, 4 9.6 C 4 14.4, 12 22, 12 22 C 12 22, 20 14.4, 20 9.6 C 20 5, 16.6 2, 12 2 Z" fill="currentColor" fill-opacity="0.2"/>
-        <circle cx="12" cy="9.6" r="2.6"/>
-      </symbol>
-
-      <symbol id="i-magnify" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="10" cy="10" r="6.2" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M14.6 14.6 L 21 21"/>
-        <path d="M10 7 V 9 M9 8 H 11" stroke-width="1.6"/>
-        <path d="M7.4 12 H 9 M8.2 11.2 V 12.8" stroke-width="1.3" opacity="0.7"/>
-      </symbol>
-
-      <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 13 c 0 -1.4, -3 -2.4, -3.6 0 c 0 5, 3.6 9, 7 9 h 4.4 c 3 0, 5.2 -2.2, 5.2 -5.2 V 9.6 c 0 -1.2, -2 -1.2, -2 0 V 13" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M7 13 V 4.6 c 0 -1.2, 2 -1.2, 2 0 V 11"/>
-        <path d="M9 11 V 3.4 c 0 -1.2, 2 -1.2, 2 0 V 11"/>
-        <path d="M11 11 V 4 c 0 -1.2, 2 -1.2, 2 0 V 11"/>
-        <path d="M13 11 V 6.6 c 0 -1.2, 2 -1.2, 2 0 V 13"/>
-      </symbol>
-
-      <symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 7.4 H 9 C 9 5, 10.6 4.2, 12 4.2 C 13.4 4.2, 15 5, 15 7.4 H 20 V 12 C 17.6 12, 16.8 13.6, 16.8 15 C 16.8 16.4, 17.6 18, 20 18 V 21 H 15 C 15 18.6, 13.4 17.8, 12 17.8 C 10.6 17.8, 9 18.6, 9 21 H 4 V 16 C 6.4 16, 7.2 14.4, 7.2 13 C 7.2 11.6, 6.4 10, 4 10 Z" fill="currentColor" fill-opacity="0.18"/>
-      </symbol>
-
-      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2.6 L 4 5.6 V 12 C 4 16.2, 7.6 19.8, 12 21.4 C 16.4 19.8, 20 16.2, 20 12 V 5.6 Z" fill="currentColor" fill-opacity="0.2"/>
-        <path d="M12 16 C 12 16, 8 13.6, 8 11.2 C 8 9.6, 9 8.6, 10.2 8.6 C 11 8.6, 11.5 9.1, 12 9.6 C 12.5 9.1, 13 8.6, 13.8 8.6 C 15 8.6, 16 9.6, 16 11.2 C 16 13.6, 12 16, 12 16 Z" fill="currentColor" stroke="none"/>
-      </symbol>
-
-      <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 17 L 13 7 L 17 11 L 7 21 Z" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M14.6 5.6 a 3.6 3.6 0 1 1 3.8 3.8 L 16.6 7.6 L 18.4 5.8 L 16.6 4 Z" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M5.6 19.4 L 7.4 21.2"/>
-      </symbol>
-
-      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="2.4" fill="currentColor" fill-opacity="0.18"/>
-        <path d="M3.6 7 L 12 13.4 L 20.4 7"/>
-      </symbol>
-
-      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="3.4" fill="currentColor" fill-opacity="0.18"/>
-        <circle cx="7.6" cy="8" r="1.3" fill="currentColor" stroke="none"/>
-        <path d="M7.6 11 V 18"/>
-        <path d="M11 18 V 11 M11 13 c 1.2 -2, 5.4 -2, 5.4 1.4 V 18"/>
-      </symbol>
-
-      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 4 H 8 L 10 9 L 7.4 11 C 9 14.2, 9.8 15, 13 16.6 L 15 14 L 20 16 V 19 C 20 20.2, 19 21.2, 17 21.2 C 9 20.2, 3.8 15, 2.8 7 C 2.8 5, 3.8 4, 5 4 Z" fill="currentColor" fill-opacity="0.18"/>
-      </symbol>
-
-      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 4 V 15"/>
-        <path d="M6 11 L 12 17 L 18 11"/>
-        <path d="M4 20 H 20"/>
-      </symbol>
-
-      <symbol id="i-spark" viewBox="0 0 24 24">
-        <path d="M12 1.8 L 13.6 9.4 L 21.2 11 L 13.6 12.6 L 12 20.2 L 10.4 12.6 L 2.8 11 L 10.4 9.4 Z" fill="currentColor"/>
-      </symbol>
-
-      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 12 H 19"/>
-        <path d="M13 5 L 20 12 L 13 19"/>
-      </symbol>
-
-      <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="6" y="6" width="12" height="12" rx="1.6" fill="currentColor" fill-opacity="0.18"/>
-        <rect x="9.6" y="9.6" width="4.8" height="4.8" rx="0.4" stroke-width="1.4"/>
-        <path d="M9 6 V 4 M12 6 V 4 M15 6 V 4"/>
-        <path d="M9 18 V 20 M12 18 V 20 M15 18 V 20"/>
-        <path d="M6 9 H 4 M6 12 H 4 M6 15 H 4"/>
-        <path d="M18 9 H 20 M18 12 H 20 M18 15 H 20"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- Scroll progress -->
-  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
-
-  <!-- Custom cursor -->
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-
-  <!-- Confetti canvas -->
-  <canvas class="confetti-canvas" aria-hidden="true"></canvas>
-
-  <!-- Grain overlay -->
-  <div class="grain" aria-hidden="true"></div>
-
-  <!-- NAV -->
-  <nav class="nav" id="nav">
-    <a href="#hero" class="nav-logo" data-magnetic>
-      <span class="nav-logo-mark">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24 Q 10 4, 16 16 T 28 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-      </span>
-      <span>Shruthi<em class="dot">.</em></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#about"><span class="nav-num">01</span>About</a></li>
-      <li><a href="#experience"><span class="nav-num">02</span>Experience</a></li>
-      <li><a href="#skills"><span class="nav-num">03</span>Skills</a></li>
-      <li><a href="#philosophy"><span class="nav-num">04</span>Approach</a></li>
-      <li><a href="#contact" class="nav-cta" data-magnetic>Say Hello <span class="nav-cta-arrow">→</span></a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-spotlight" aria-hidden="true"></div>
-    <div class="hero-blob blob-1" aria-hidden="true"></div>
-    <div class="hero-blob blob-2" aria-hidden="true"></div>
-    <div class="hero-blob blob-3" aria-hidden="true"></div>
-    <div class="hero-grid" aria-hidden="true"></div>
-
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="hero-kicker">
-          <span class="hero-kicker-dot"></span>
-          <span>Portfolio · 2026</span>
-          <span class="hero-kicker-sep">/</span>
-          <span>Bangalore, IN</span>
-        </div>
-
-        <h1 class="hero-name">
-          <span class="hero-line">Hi, I'm</span>
-          <span class="hero-line hero-name-main">
-            <span class="hero-name-word" data-text="Shruthi">Shruthi</span><em class="hero-bang">!</em>
-            <svg class="hero-underline" viewBox="0 0 360 24" aria-hidden="true" preserveAspectRatio="none">
-              <path d="M4 14 C 80 4, 180 22, 356 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" pathLength="1"/>
-            </svg>
-          </span>
-        </h1>
-
-        <p class="hero-tagline">
-          <span class="tag-word">Designer</span>
-          <span class="tag-sep">·</span>
-          <span class="tag-word">Engineer</span>
-          <span class="tag-sep">·</span>
-          <span class="tag-word">Educator</span>
-          <span class="tag-sep">·</span>
-          <span class="tag-word">Lifelong Learner</span>
-        </p>
-
-        <p class="hero-bio">
-          I'm an <mark class="hl-plum hl">electronics &amp; communication engineer</mark>
-          turned <mark class="hl">science &amp; mathematics educator</mark>, a B.Ed student,
-          and a <mark class="hl-teal hl">UX/UI designer</mark> — blending engineering rigour,
-          pedagogy, and design thinking to build engaging,
-          <em>curiosity-driven learning experiences</em> that help children discover their full potential.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#philosophy" class="btn btn-primary" data-magnetic>
-            <span>My Teaching Philosophy</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#experience" class="btn btn-ghost" data-magnetic>
-            <span>My Experience</span>
-          </a>
-        </div>
-
-        <div class="hero-meta">
-          <div class="hero-meta-item">
-            <strong class="counter" data-target="1" data-suffix="+">0</strong>
-            <span>year teaching toddlers</span>
-          </div>
-          <div class="hero-meta-divider"></div>
-          <div class="hero-meta-item">
-            <strong class="counter" data-target="5">0</strong>
-            <span>school types observed</span>
-          </div>
-          <div class="hero-meta-divider"></div>
-          <div class="hero-meta-item">
-            <strong class="counter" data-target="100" data-suffix="%">0</strong>
-            <span>child-first, always</span>
-          </div>
-        </div>
+    <!-- HERO -->
+    <section class="hero row" id="top" aria-labelledby="name">
+      <div class="margin hero-margin">
+        <p>Bangalore, India</p>
+        <p class="pen pen-hero">open to teaching roles</p>
       </div>
-
-      <div class="hero-visual">
-        <svg class="orbit-ring" viewBox="0 0 320 320" aria-hidden="true">
-          <defs>
-            <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="var(--terracotta)"/>
-              <stop offset="50%" stop-color="var(--marigold)"/>
-              <stop offset="100%" stop-color="var(--moss)"/>
-            </linearGradient>
-          </defs>
-          <circle cx="160" cy="160" r="150" fill="none" stroke="url(#ring-grad)" stroke-width="2" stroke-dasharray="4 8"/>
-          <circle cx="160" cy="160" r="135" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="1 6" opacity="0.18"/>
-        </svg>
-
-        <div class="avatar-ring">
-          <div class="avatar-ring-glow"></div>
-          <div class="avatar"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy" /></div>
-        </div>
-
-        <div class="floating-tag tag-1" data-float style="--tone: var(--plum);">
-          <span class="ft-icon"><svg class="icon" aria-hidden="true"><use href="#i-masks"/></svg></span>
-          <span>Role-Play &amp; Drama</span>
-        </div>
-        <div class="floating-tag tag-2" data-float style="--tone: var(--moss);">
-          <span class="ft-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>
-          <span>Science &amp; STEM</span>
-        </div>
-        <div class="floating-tag tag-3" data-float style="--tone: var(--sky);">
-          <span class="ft-icon"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg></span>
-          <span>Design Thinking</span>
-        </div>
-        <div class="floating-tag tag-4" data-float style="--tone: var(--rose);">
-          <span class="ft-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
-          <span>Child-First</span>
-        </div>
-
-        <div class="hero-sticker hero-sticker-1" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><path d="M40 6 L48 30 L74 32 L54 48 L60 74 L40 60 L20 74 L26 48 L6 32 L32 30 Z" fill="var(--marigold)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="hero-sticker hero-sticker-2" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="var(--rose)" stroke="var(--ink)" stroke-width="2"/><path d="M28 44 Q 40 56, 52 44" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="34" r="3" fill="var(--ink)"/><circle cx="50" cy="34" r="3" fill="var(--ink)"/></svg>
-        </div>
-      </div>
-    </div>
-
-    <a href="#about" class="hero-scroll" aria-label="Scroll to about">
-      <span>Scroll</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Curiosity over content</span><span class="m-dot">✦</span>
-      <span>Hands-on, always</span><span class="m-dot">✦</span>
-      <span>Every child is different</span><span class="m-dot">✦</span>
-      <span>Trust before learning</span><span class="m-dot">✦</span>
-      <span>Design with empathy</span><span class="m-dot">✦</span>
-      <span>Curiosity over content</span><span class="m-dot">✦</span>
-      <span>Hands-on, always</span><span class="m-dot">✦</span>
-      <span>Every child is different</span><span class="m-dot">✦</span>
-      <span>Trust before learning</span><span class="m-dot">✦</span>
-      <span>Design with empathy</span><span class="m-dot">✦</span>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-label"><span class="section-num">01</span><span class="section-rule"></span>Get to know me</div>
-        <h2 class="section-title">
-          About <span class="title-accent">Me
-            <svg class="title-doodle" viewBox="0 0 120 32" aria-hidden="true"><path d="M4 18 C 24 6, 60 28, 116 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
-          </span>
-        </h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="reveal">
-            I'm <strong>Shruthi Arogyaswamy</strong>. I trained as an
-            <mark class="hl hl-plum">Electronics &amp; Communication engineer</mark>
-            at <strong>BVRIT Hyderabad College of Engineering for Women</strong>
-            (JNTU-affiliated, 2019–2023) — a foundation in systems thinking
-            and first-principles problem-solving that I now bring into the classroom.
-            Today I'm an aspiring
-            <mark class="hl">Physical Science and Mathematics educator</mark>
-            pursuing my Bachelor of Education at
-            <strong>CHRIST (Deemed to be University), Bangalore</strong>,
-            on a mission to transform the way students experience learning —
-            making complex ideas accessible, exciting, and deeply personal.
-          </p>
-          <p class="reveal">
-            My path into education was shaped by a real love for children. After a year
-            as a <mark class="hl hl-teal">Pre-Primary Teacher at Footprints Education</mark>,
-            I saw firsthand how the right environment — safe, playful, and full of possibility —
-            changes everything for a child. <em>That conviction drives everything I do.</em>
-          </p>
-          <p class="reveal">
-            I'm also a UX/UI designer, which means I think visually, work with empathy,
-            and approach every learning experience as something to be
-            <mark class="hl hl-plum">thoughtfully designed</mark>, not just delivered.
-            I believe every child learns differently, and I genuinely enjoy the creative
-            challenge of adapting to that.
+      <div class="page hero-page">
+        <div class="hero-text">
+          <h1 id="name" class="name">
+            <span>Shruthi</span>
+            <span class="name-last">Arogyaswamy
+              <svg class="underline" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M4 15 C 120 6, 260 20, 420 10 S 560 8, 596 13" pathLength="1" />
+              </svg>
+            </span>
+          </h1>
+          <p class="lede">Engineer, then teacher. Now designing how children learn science and mathematics.</p>
+          <ol class="path" aria-label="My path so far">
+            <li><span class="path-when">2019–2023</span> <span>B.Tech, Electronics &amp; Communication Engineering, BVRIT Hyderabad</span></li>
+            <li><span class="path-when">1 year</span> <span>Pre-primary teacher, Footprints Education, Bangalore</span></li>
+            <li><span class="path-when">Now</span> <span>B.Ed, Physical Science &amp; Mathematics, CHRIST University, Bangalore</span></li>
+          </ol>
+          <p class="actions">
+            <a class="button" href="#approach">Read my teaching philosophy</a>
+            <a class="text-link" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a>
           </p>
         </div>
-
-        <div class="about-highlights">
-          <div class="highlight-card reveal" data-tilt style="--tone: var(--terracotta);">
-            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span>
-            <div>
-              <strong>Bachelor of Education — CHRIST University</strong>
-              <p>2-year NCTE-accredited program · Physical Science &amp; Mathematics · Pedagogy · Inclusive Education · Educational Research · IB Educator Certificate (IBEC) pathway · School Internships</p>
-            </div>
-            <span class="card-corner">01</span>
-          </div>
-          <div class="highlight-card reveal" data-tilt style="--tone: var(--sky);">
-            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></span>
-            <div>
-              <strong>B.Tech — Electronics &amp; Communication Engineering</strong>
-              <p>BVRIT Hyderabad College of Engineering for Women · JNTU-affiliated · 2019–2023. Foundation in signals, systems, and applied problem-solving — the rigour I now bring to teaching science and maths.</p>
-            </div>
-            <span class="card-corner">02</span>
-          </div>
-          <div class="highlight-card reveal" data-tilt style="--tone: var(--moss);">
-            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></span>
-            <div>
-              <strong>1 Year as Pre-Primary Teacher</strong>
-              <p>Footprints Education, India's largest preschool chain. Hands-on classroom management, child care, and active learning.</p>
-            </div>
-            <span class="card-corner">03</span>
-          </div>
-          <div class="highlight-card reveal" data-tilt style="--tone: var(--plum);">
-            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></span>
-            <div>
-              <strong>UX/UI Designer</strong>
-              <p>Visual thinking and design empathy that I bring directly into how I plan, design, and deliver learning experiences.</p>
-            </div>
-            <span class="card-corner">04</span>
-          </div>
-          <div class="highlight-card reveal" data-tilt style="--tone: var(--marigold);">
-            <span class="hl-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-            <div>
-              <strong>Based in Bangalore</strong>
-              <p>Open to teaching, facilitation, and education roles across in-person and creative learning environments.</p>
-            </div>
-            <span class="card-corner">05</span>
-          </div>
-        </div>
+        <figure class="portrait">
+          <img src="avatar.jpeg" width="878" height="1317" alt="Shruthi Arogyaswamy, smiling, outdoors among trees" />
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section section-tinted" id="experience">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-label"><span class="section-num">02</span><span class="section-rule"></span>Where I've worked &amp; learned</div>
-        <h2 class="section-title">
-          <span class="title-accent">Experience
-            <svg class="title-doodle" viewBox="0 0 180 32" aria-hidden="true"><path d="M4 22 Q 50 4, 100 18 T 176 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
-          </span>
-        </h2>
-      </div>
-
-      <div class="timeline">
-        <svg class="timeline-path" viewBox="0 0 8 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="path-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--terracotta)"/>
-              <stop offset="50%" stop-color="var(--marigold)"/>
-              <stop offset="100%" stop-color="var(--moss)"/>
-            </linearGradient>
-          </defs>
-          <path d="M4 0 L4 100" stroke="url(#path-grad)" stroke-width="2" fill="none" pathLength="1"/>
-        </svg>
-
-        <!-- B.Ed Internship -->
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"><span class="dot-pulse"></span></div>
-          <div class="timeline-card" data-tilt>
-            <span class="timeline-card-number">01</span>
-            <div class="timeline-meta">
-              <span class="timeline-org">B.Ed Teaching Internship — Phase 1</span>
-              <span class="timeline-role">Pre-Service Educator · Science &amp; Mathematics</span>
-              <span class="timeline-period">CHRIST University · Bangalore</span>
-            </div>
-            <p class="timeline-desc">
-              Gained hands-on teaching experience at <strong>St. Francis School (ICSE), Bengaluru</strong>,
-              delivering Science &amp; Mathematics lessons for <strong>Grades 6–9</strong>.
-              Bridged theory with real classroom practice through
-              <mark class="hl">activity-based and ICT-integrated methods</mark>,
-              replacing passive listening with active discovery.
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="row">
+        <div class="margin"></div>
+        <div class="page">
+          <h2 id="about-h">About me</h2>
+          <div class="prose">
+            <p>
+              I'm Shruthi Arogyaswamy. I trained as an Electronics &amp; Communication engineer at
+              BVRIT Hyderabad College of Engineering for Women (JNTU-affiliated, 2019–2023): a foundation
+              in systems thinking and first-principles problem-solving that I now bring into the classroom.
+              Today I'm an aspiring Physical Science and Mathematics educator, pursuing my Bachelor of
+              Education at CHRIST (Deemed to be University), Bangalore, to change the way students
+              experience learning by making complex ideas accessible, exciting and personal.
             </p>
-            <ul class="timeline-bullets">
-              <li>Designed <strong>concept-based tasks</strong> that turned textbook theory into hands-on discovery: students building, testing, and figuring things out for themselves</li>
-              <li>Used <strong>role-play and drama</strong> to bring Science and Maths to life: students acting out molecular behaviour, simulating mathematical patterns, embodying real-world scenarios</li>
-              <li>Created <strong>real-life problem-solving scenarios</strong> that made abstract concepts feel urgent, relevant, and exciting</li>
-              <li>Applied differentiated instruction across mixed-ability classrooms — meeting each student where they were, not where the syllabus expected them to be</li>
-              <li>Managed high-energy, interactive learning environments with clarity, calm, and confidence</li>
+            <p>
+              My path into education was shaped by a real love for children. After a year as a
+              Pre-Primary Teacher at Footprints Education, I saw firsthand how the right environment
+              (safe, playful and full of possibility) changes everything for a child.
+              That conviction drives everything I do.
+            </p>
+            <p>
+              I'm also a UX/UI designer, which means I think visually, work with empathy, and approach
+              every learning experience as something to be thoughtfully designed, not just delivered.
+              I believe every child learns differently, and I enjoy the creative challenge of adapting to that.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="row-heading row"><span class="margin"></span><span class="page">Education</span></h3>
+      <div class="row entry">
+        <div class="margin entry-margin">
+          <p>2-year programme</p>
+          <p>NCTE-accredited</p>
+        </div>
+        <div class="page">
+          <h4>Bachelor of Education, CHRIST University</h4>
+          <p>Physical Science and Mathematics. Pedagogy, inclusive education, educational research,
+            the IB Educator Certificate (IBEC) pathway, and school internships.</p>
+        </div>
+      </div>
+      <div class="row entry">
+        <div class="margin entry-margin">
+          <p>2019–2023</p>
+          <p>JNTU-affiliated</p>
+        </div>
+        <div class="page">
+          <h4>B.Tech, Electronics &amp; Communication Engineering</h4>
+          <p>BVRIT Hyderabad College of Engineering for Women. A foundation in signals, systems and
+            applied problem-solving: the rigour I now bring to teaching science and maths.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="exp-h">
+      <div class="row">
+        <div class="margin"></div>
+        <div class="page"><h2 id="exp-h">Experience</h2></div>
+      </div>
+
+      <article class="row entry">
+        <div class="margin entry-margin">
+          <p>CHRIST University</p>
+          <p>Grades 6–9</p>
+          <p>Bengaluru</p>
+        </div>
+        <div class="page">
+          <h3>B.Ed teaching internship, phase 1</h3>
+          <p class="role">Pre-service educator, Science &amp; Mathematics</p>
+          <div class="prose">
+            <p>
+              Taught Science and Mathematics to Grades 6–9 at St. Francis School (ICSE), Bengaluru,
+              bridging theory and classroom practice through activity-based and ICT-integrated methods
+              that replace passive listening with active discovery.
+            </p>
+            <ul>
+              <li>Designed concept-based tasks that turned textbook theory into hands-on discovery: students building, testing and figuring things out for themselves.</li>
+              <li>Used role-play and drama to bring Science and Maths to life: students acting out molecular behaviour, simulating mathematical patterns, and embodying real-world scenarios.</li>
+              <li>Created real-life problem-solving scenarios that made abstract concepts feel urgent, relevant and exciting.</li>
+              <li>Applied differentiated instruction across mixed-ability classrooms, meeting each student where they were, not where the syllabus expected them to be.</li>
+              <li>Managed high-energy, interactive learning environments with clarity, calm and confidence.</li>
             </ul>
-            <p class="timeline-desc" style="margin-top:1rem;">
-              <strong>School Immersion Program</strong> — visited five diverse educational settings:
+            <p>As part of the school immersion programme, I visited five different educational settings:</p>
+            <dl class="visits">
+              <div><dt>Christ Special School</dt><dd>individualised support for children with special needs</dd></div>
+              <div><dt>Bosco Yuvakendra &amp; Bosco Mane</dt><dd>welfare programmes for at-risk youth</dd></div>
+              <div><dt>Karnataka Public School</dt><dd>how a government school runs, including the mid-day meal</dd></div>
+              <div><dt>Christ Junior College (IBDP)</dt><dd>inquiry-based, higher-order learning</dd></div>
+              <div><dt>St. Antony's High School</dt><dd>holistic student support and welfare systems</dd></div>
+            </dl>
+          </div>
+          <p class="focus"><span>Focus:</span> differentiated instruction, activity-based learning, role-play and drama, inclusive education, ICT integration, IB exposure.</p>
+        </div>
+      </article>
+
+      <article class="row entry">
+        <div class="margin entry-margin">
+          <p>1 year</p>
+          <p>HSR Layout, Bangalore</p>
+          <p class="pen pen-entry">IEPs for children with autism &amp; ADHD</p>
+        </div>
+        <div class="page">
+          <h3>Footprints Education</h3>
+          <p class="role">Pre-primary teacher</p>
+          <div class="prose">
+            <p>
+              Cared for toddlers and preschoolers at one of India's largest preschool and daycare chains
+              (219 centres across 29 cities). It gave me a foundational understanding of children: how they
+              trust, how they explore, and how much the adults around them matter.
             </p>
-            <ul class="timeline-bullets timeline-bullets-compact">
-              <li><strong>Christ Special School</strong> · individualized support for children with special needs</li>
-              <li><strong>Bosco Yuvakendra &amp; Bosco Mane</strong> · welfare programs for at-risk youth</li>
-              <li><strong>Karnataka Public School</strong> · government school functioning &amp; mid-day meal implementation</li>
-              <li><strong>Christ Junior College (IBDP)</strong> · inquiry-based, higher-order learning</li>
-              <li><strong>St. Antony's High School</strong> · holistic student support &amp; welfare systems</li>
+            <ul>
+              <li>Facilitated structured play and learning activities using the HighScope curriculum, a research-backed, active-learning model.</li>
+              <li>Built lasting relationships with children through patience, warmth and consistency.</li>
+              <li>Managed group dynamics in structured and free-play settings, keeping every child engaged, included and emotionally safe.</li>
+              <li>Kept a stimulating environment where children felt free to explore and express themselves.</li>
+              <li>Supported parent communication and contributed to tracking each child's learning progress.</li>
+              <li>Developed and implemented Individualised Education Plans (IEPs) with differentiated strategies for students with autism and ADHD, so every child was actively engaged and included.</li>
+              <li>Saw clear improvements in students' participation, focus and confidence through consistent, tailored support.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="tag orange">Differentiated Instruction</span>
-              <span class="tag green">Activity-Based Learning</span>
-              <span class="tag purple">Role-Play &amp; Drama</span>
-              <span class="tag blue">Inclusive Education</span>
-              <span class="tag orange">ICT Integration</span>
-              <span class="tag green">IB Exposure</span>
-            </div>
           </div>
+          <p class="focus"><span>Focus:</span> HighScope curriculum, activity-based learning, student agency, classroom management, socio-emotional learning, child safety and care, IEPs and differentiated instruction, inclusive classrooms.</p>
         </div>
+      </article>
 
-        <!-- Footprints -->
-        <div class="timeline-item reveal">
-          <div class="timeline-dot dot-marigold"><span class="dot-pulse"></span></div>
-          <div class="timeline-card" data-tilt>
-            <span class="timeline-card-number">02</span>
-            <div class="timeline-meta">
-              <span class="timeline-org">Footprints Education</span>
-              <span class="timeline-role">Pre-Primary Teacher</span>
-              <span class="timeline-period">1 Year · HSR Layout, Bangalore</span>
-            </div>
-            <p class="timeline-desc">
-              Cared for and nurtured toddlers and preschoolers at one of India's largest preschool and daycare chains
-              (<strong>219 centres across 29 cities</strong>). This experience gave me a foundational understanding of children:
-              <mark class="hl hl-teal">how they trust, how they explore, and how much the adults around them matter.</mark>
+      <article class="row entry">
+        <div class="margin entry-margin">
+          <p>Ongoing</p>
+          <p>Figma</p>
+        </div>
+        <div class="page">
+          <h3>UX/UI design</h3>
+          <p class="role">Designer and visual thinker</p>
+          <div class="prose">
+            <p>
+              I began in UX/UI with a foundation in user-centred design, creating intuitive, engaging digital
+              experiences. At Thulam Foods Pvt. Ltd. I designed the website and product packaging, translating
+              the brand identity into a cohesive visual experience in Figma, from wireframes to high-fidelity UI.
             </p>
-            <ul class="timeline-bullets">
-              <li>Facilitated structured play and learning activities using the <strong>HighScope curriculum</strong> — a research-backed, active-learning model</li>
-              <li>Built genuine, lasting relationships with children through patience, warmth, and consistency</li>
-              <li>Managed group dynamics in structured and free-play settings, keeping every child engaged, included, and emotionally safe</li>
-              <li>Maintained a stimulating environment where children felt free to explore and express themselves</li>
-              <li>Supported parent communication and contributed to ongoing learning progress tracking</li>
-              <li>Developed and implemented <strong>Individualised Education Plans (IEPs)</strong> with differentiated strategies for students with Autism and ADHD — ensuring every child was actively engaged and included</li>
-              <li>Observed meaningful improvements in student participation, focus, and confidence through consistent, tailored support</li>
+            <p>
+              Over time I started bringing the same design thinking into education: approaching teaching with a
+              student-centred mindset, the way a designer centres the user.
+            </p>
+            <ul>
+              <li>Designed structured, visually engaging worksheets adapted for different learning levels.</li>
+              <li>Created classroom materials that simplify complex concepts through clarity and layout.</li>
+              <li>Applied principles of empathy, accessibility and engagement in lesson planning.</li>
+              <li>Focused on improving student interaction and understanding through thoughtful design.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="tag orange">HighScope Curriculum</span>
-              <span class="tag green">Activity-Based Learning</span>
-              <span class="tag blue">Student Agency</span>
-              <span class="tag purple">Classroom Management</span>
-              <span class="tag blue">Socio-Emotional Learning</span>
-              <span class="tag orange">Child Safety &amp; Care</span>
-              <span class="tag green">IEP &amp; Differentiated Instruction</span>
-              <span class="tag purple">Inclusive Classroom</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- UX/UI Design -->
-        <div class="timeline-item reveal">
-          <div class="timeline-dot dot-moss"><span class="dot-pulse"></span></div>
-          <div class="timeline-card" data-tilt>
-            <span class="timeline-card-number">03</span>
-            <div class="timeline-meta">
-              <span class="timeline-org">UX/UI Design</span>
-              <span class="timeline-role">Designer · Visual Thinker</span>
-              <span class="timeline-period">Ongoing</span>
-            </div>
-            <p class="timeline-desc">
-              I began my UX/UI journey with a foundation in <strong>user-centred design</strong>, creating intuitive,
-              engaging digital experiences. At <strong>Thulam Foods Pvt. Ltd.</strong>, I designed their website and
-              product packaging — translating brand identity into cohesive visual experiences using
-              <mark class="hl hl-plum">Figma, from wireframing through to high-fidelity UI</mark>.
+            <p>
+              My background in UX/UI design lets me design not just interfaces but meaningful learning
+              experiences: intuitive, inclusive and engaging for every student.
             </p>
-            <p class="timeline-desc" style="margin-top:0.75rem;">
-              Over time, I started bringing that same design thinking into education — approaching teaching
-              with a <em>student-centred mindset</em>, the same way a designer centres the user.
+          </div>
+          <p class="focus"><span>Focus:</span> design thinking, user-centred design, visual learning and communication, accessibility, wireframing, Figma.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-h">
+      <div class="row">
+        <div class="margin"></div>
+        <div class="page">
+          <h2 id="skills-h">Skills and strengths</h2>
+          <dl class="pairs">
+            <div><dt>Drama and role-play</dt><dd>I use theatre and storytelling as teaching tools, helping children step outside themselves, build confidence and make meaning through play.</dd></div>
+            <div><dt>Science and maths education</dt><dd>Trained to make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall.</dd></div>
+            <div><dt>Visual and creative design</dt><dd>My UX/UI background means I design learning experiences with clarity, empathy and intention: visually engaging and structurally sound.</dd></div>
+            <div><dt>Hands-on, active learning</dt><dd>Learning should move, build and explore. I love activities that get children out of their seats and into the problem.</dd></div>
+            <div><dt>Differentiated instruction</dt><dd>I don't teach to the average. I look for each child's entry point and meet them there.</dd></div>
+            <div><dt>Group facilitation</dt><dd>Experienced with mixed-ability groups across ages, keeping everyone engaged, included and contributing.</dd></div>
+            <div><dt>Socio-emotional support</dt><dd>Patient, warm and attuned. I create environments where children feel safe enough to take risks, make mistakes and grow.</dd></div>
+            <div><dt>Adaptability and initiative</dt><dd>Responsible and energetic. I thrive in dynamic, unpredictable environments and commit fully to whatever role I take on.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section" id="approach" aria-labelledby="approach-h">
+      <div class="row">
+        <div class="margin"></div>
+        <div class="page">
+          <h2 id="approach-h">My teaching philosophy</h2>
+          <div class="letter">
+            <p>
+              I believe the most powerful thing you can give a child is the experience of figuring something out
+              themselves. Not being told the answer, but being guided just enough that they arrive there and feel
+              the thrill of it.
             </p>
-            <ul class="timeline-bullets">
-              <li>Designed structured, visually engaging <strong>worksheets adapted for different learning levels</strong></li>
-              <li>Created classroom materials that simplify complex concepts through clarity and layout</li>
-              <li>Applied principles of <strong>empathy, accessibility, and engagement</strong> in lesson planning</li>
-              <li>Focused on improving student interaction and understanding through thoughtful design</li>
-            </ul>
-            <p class="timeline-insight">
-              <span class="insight-bulb"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>
-              My background in UX/UI design lets me design not just interfaces, but
-              <strong>meaningful learning experiences</strong> — intuitive, inclusive, and engaging for every student.
+            <p>
+              That's why I build lessons around curiosity, not content. I start with questions children can
+              actually feel: “why does this happen?”, “what would change if we did it differently?”, and let the
+              learning grow from there. When a child is curious, no one needs to push them to engage.
             </p>
-            <div class="timeline-tags">
-              <span class="tag purple">Design Thinking</span>
-              <span class="tag blue">Visual Learning</span>
-              <span class="tag green">Empathy-Led Design</span>
-              <span class="tag orange">Creative Problem-Solving</span>
-              <span class="tag blue">Figma</span>
-              <span class="tag purple">User-Centred Design</span>
-              <span class="tag green">Empathy</span>
-              <span class="tag orange">Accessibility</span>
-              <span class="tag blue">Wireframing</span>
-              <span class="tag purple">Visual Communication</span>
-            </div>
+            <p>
+              My Science and Maths background taught me that even the most abstract ideas can be made concrete with
+              the right activity: a role-play, a building challenge, a real problem to solve. My UX design background
+              taught me to design for the person in front of me, not an imaginary average student. My time in a
+              preschool taught me that trust comes before learning. Always.
+            </p>
+            <p>
+              I bring all three into everything I do. Whether I'm planning a lesson, running an activity, or sitting
+              next to a child who's struggling, I keep asking: what does this child need right now to take the next step?
+            </p>
+            <p>
+              I'm not interested in performance. I'm interested in the quiet, proud moment when a child surprises themselves.
+            </p>
+            <p class="signature">Shruthi</p>
           </div>
-        </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-label"><span class="section-num">03</span><span class="section-rule"></span>What I bring</div>
-        <h2 class="section-title">
-          Skills <span class="amp">&amp;</span> <span class="title-accent">Strengths
-            <svg class="title-doodle" viewBox="0 0 180 32" aria-hidden="true"><path d="M4 18 C 30 4, 60 28, 90 14 S 150 22, 176 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
-          </span>
-        </h2>
-      </div>
-
-      <div class="skills-grid">
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--plum);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-masks"/></svg></div>
-          <h3>Drama &amp; Role-Play</h3>
-          <p>I use theatre and storytelling as teaching tools — helping children step outside themselves, build confidence, and make meaning through play.</p>
-          <span class="skill-num">01</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--moss);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
-          <h3>Science &amp; Maths Education</h3>
-          <p>Trained to make abstract concepts tangible. I design challenges, experiments, and activities that make learners actually <em>think</em>, not just recall.</p>
-          <span class="skill-num">02</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--terracotta);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></div>
-          <h3>Visual &amp; Creative Design</h3>
-          <p>UX/UI background means I design learning experiences with clarity, empathy, and intention. Visually engaging, structurally sound.</p>
-          <span class="skill-num">03</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--moss);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></div>
-          <h3>Hands-on &amp; Active Learning</h3>
-          <p>A strong believer that learning should move, build, and explore. I love activities that get children out of their seats and into the problem.</p>
-          <span class="skill-num">04</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--marigold);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></div>
-          <h3>Differentiated Instruction</h3>
-          <p>Trained to adapt to every learning style. I don't teach to the average — I look for each child's entry point and meet them there.</p>
-          <span class="skill-num">05</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--sky);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></div>
-          <h3>Group Facilitation</h3>
-          <p>Experienced managing mixed-ability groups across ages, keeping everyone engaged, included, and contributing to the group's momentum.</p>
-          <span class="skill-num">06</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--rose);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div>
-          <h3>Socio-Emotional Support</h3>
-          <p>Patient, warm, and emotionally attuned. I create environments where children feel safe enough to take risks, make mistakes, and grow.</p>
-          <span class="skill-num">07</span>
-        </div>
-
-        <div class="skill-card reveal" data-tilt style="--tone: var(--terracotta);">
-          <div class="skill-emoji"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></div>
-          <h3>Adaptability &amp; Initiative</h3>
-          <p>Responsible and energetic. I thrive in dynamic, unpredictable environments and bring full commitment to whatever role I step into.</p>
-          <span class="skill-num">08</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- TEACHING PHILOSOPHY -->
-  <section class="section section-tinted" id="philosophy">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-label"><span class="section-num">04</span><span class="section-rule"></span>What I believe</div>
-        <h2 class="section-title">
-          My <span class="title-accent">Teaching Philosophy
-            <svg class="title-doodle" viewBox="0 0 280 32" aria-hidden="true"><path d="M4 20 Q 70 4, 140 18 T 276 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
-          </span>
-        </h2>
-      </div>
-
-      <div class="philosophy-grid">
-        <div class="philosophy-letter reveal">
-          <div class="philosophy-letter-marker">
-            <span class="plm-tape"></span>
-            <span class="plm-label">A note from me</span>
-          </div>
-          <p>
-            I believe the most powerful thing you can give a child is the experience of
-            <mark class="hl">figuring something out themselves</mark>.
-            Not being told the answer, but being guided just enough that they arrive there
-            and feel the thrill of it.
-          </p>
-          <p>
-            That's why I build lessons around <strong>curiosity, not content.</strong>
-            I start with questions children can actually feel: <em>"why does this happen?"</em>,
-            <em>"what would change if we did it differently?"</em> — and let the learning grow from there.
-            When a child is genuinely curious, no one needs to push them to engage.
-          </p>
-          <p>
-            My Science and Maths background taught me that even the most abstract ideas can be made concrete
-            with the right activity: a role-play, a building challenge, a real problem to solve.
-            My UX design background taught me to always design for the person in front of you, not the imaginary
-            average student. My time in a preschool taught me that
-            <mark class="hl hl-teal">trust comes before learning. Always.</mark>
-          </p>
-          <p>
-            I bring all three of these into everything I do. Whether I'm planning a lesson, running an activity,
-            or sitting next to a child who's struggling, I'm always asking:
-            <em>what does this child need right now to take the next step?</em>
-          </p>
-          <p>
-            I'm not interested in performance. I'm interested in
-            <mark class="hl hl-plum">the quiet, proud moment when a child surprises themselves.</mark>
-          </p>
-          <div class="philosophy-signature">
-            <span class="sig-em">—</span>
-            <span class="sig-name">Shruthi</span>
-            <span class="sig-star">✶</span>
-          </div>
-        </div>
-
-        <div class="philosophy-pillars">
-          <div class="pillar-card reveal" data-tilt style="--tone: var(--terracotta);">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-magnify"/></svg></span>
-            <h3>Curiosity First</h3>
-            <p>Every great lesson starts with a question that makes children lean in. I design for curiosity before I design for content.</p>
-            <span class="pillar-rule"></span>
-          </div>
-          <div class="pillar-card reveal" data-tilt style="--tone: var(--marigold);">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
-            <h3>Learn by Doing</h3>
-            <p>Hands-on, embodied, experiential learning isn't a bonus — it's the method. Children remember what they experienced, not what they were told.</p>
-            <span class="pillar-rule"></span>
-          </div>
-          <div class="pillar-card reveal" data-tilt style="--tone: var(--plum);">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg></span>
-            <h3>Every Child is Different</h3>
-            <p>There is no "standard" learner. Differentiated instruction isn't a technique — it's a respect for who each child actually is.</p>
-            <span class="pillar-rule"></span>
-          </div>
-          <div class="pillar-card reveal" data-tilt style="--tone: var(--moss);">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <h3>Safety to Try and Fail</h3>
-            <p>Children take intellectual risks when they feel emotionally safe. Building that safety is always the first job, before any content.</p>
-            <span class="pillar-rule"></span>
-          </div>
+          <h3 class="subhead">Four things I hold to</h3>
+          <dl class="pairs">
+            <div><dt>Curiosity first</dt><dd>Every good lesson starts with a question that makes children lean in. I design for curiosity before I design for content.</dd></div>
+            <div><dt>Learn by doing</dt><dd>Hands-on, embodied, experiential learning isn't a bonus; it's the method. Children remember what they experienced, not what they were told.</dd></div>
+            <div><dt>Every child is different</dt><dd>There is no “standard” learner. Differentiated instruction isn't a technique; it's respect for who each child actually is.</dd></div>
+            <div><dt>Safety to try and fail</dt><dd>Children take intellectual risks when they feel emotionally safe. Building that safety is always the first job, before any content.</dd></div>
+          </dl>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-label"><span class="section-num">05</span><span class="section-rule"></span>Let's connect</div>
-        <h2 class="section-title">
-          Get In <span class="title-accent">Touch
-            <svg class="title-doodle" viewBox="0 0 140 32" aria-hidden="true"><path d="M4 18 Q 36 4, 70 16 T 136 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
-          </span>
-        </h2>
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-h">
+      <div class="row">
+        <div class="margin"></div>
+        <div class="page">
+          <h2 id="contact-h">Get in touch</h2>
+          <p class="lede">Whether it's about teaching, education, design or working with children, I'd love to hear from you.</p>
+          <p class="email"><a href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a></p>
+          <dl class="contact-list">
+            <div><dt>Phone</dt><dd><a href="tel:+917671963088">+91 76719 63088</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/" target="_blank" rel="noopener">Shruthi Arogyaswamy</a></dd></div>
+            <div class="print-only"><dt>Portfolio</dt><dd><a href="https://sandeepsj.github.io/shruthi-portfolio/">sandeepsj.github.io/shruthi-portfolio</a></dd></div>
+          </dl>
+          <p class="contact-actions"><button class="button button-quiet" type="button" data-print>Download as PDF</button></p>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <p class="contact-sub">
-        Whether it's about <mark class="hl">teaching, education, design, or working with children</mark> —
-        I'd love to hear from you.
-      </p>
-
-      <div class="pdf-download-wrap">
-        <button class="btn btn-ghost btn-pdf" onclick="window.print()" data-magnetic>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M5 11l7 7 7-7M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Download as PDF</span>
-        </button>
-      </div>
-
-      <div class="contact-cards">
-        <a href="mailto:shruthi94411@gmail.com" class="contact-card" data-confetti data-tilt style="--tone: var(--terracotta);">
-          <span class="cc-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-          <span class="cc-label">Email</span>
-          <span class="cc-value">shruthi94411@gmail.com</span>
-          <span class="cc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/" class="contact-card" data-confetti data-tilt target="_blank" rel="noopener" style="--tone: var(--sky);">
-          <span class="cc-icon"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
-          <span class="cc-label">LinkedIn</span>
-          <span class="cc-value">Shruthi Arogyaswamy</span>
-          <span class="cc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a href="tel:+917671963088" class="contact-card" data-confetti data-tilt style="--tone: var(--moss);">
-          <span class="cc-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-          <span class="cc-label">Phone</span>
-          <span class="cc-value">+91 76719 63088</span>
-          <span class="cc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a href="https://sandeepsj.github.io/shruthi-portfolio/" class="contact-card print-only" target="_blank">
-          <span class="cc-icon"></span>
-          <span class="cc-label">Portfolio</span>
-          <span class="cc-value print-portfolio-link">View My Portfolio</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-line">
-        <span class="footer-mark">✶</span>
-        <span>Made with care &amp; lots of curiosity by <strong>Shruthi Arogyaswamy</strong></span>
-        <span class="footer-mark">✶</span>
-      </div>
-      <p class="footer-sub">Educator · Designer · CHRIST University, Bangalore · <span id="year"></span></p>
-    </div>
+  <footer class="footer row">
+    <span class="margin"></span>
+    <p class="page">© <span id="year">2026</span> Shruthi Arogyaswamy, Bangalore</p>
   </footer>
-
-  <!-- Back to top -->
-  <button class="to-top" id="toTop" aria-label="Back to top" data-magnetic>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
 
   <script src="script.js"></script>
 </body>

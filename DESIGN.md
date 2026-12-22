@@ -160,3 +160,6 @@ facts move above each entry as a small pencil-grey line.
 | 2026-12-22 | Direction "Exercise book" chosen over "Schematic" and "Chalkboard" | Schematic was a gimmick about her past; chalkboard is the default teacher look; the notebook is her daily material and puts the margin to real use |
 | 2026-12-22 | Removed marquee, counters, floating tags, confetti, custom cursor, tilt, magnetic buttons | Banned in §4; none of them carried information |
 | 2026-12-22 | Tag pills replaced by one "Focus:" line per entry | Up to ten pills per entry read as noise |
+| 2026-12-22 | Each `.row` carries its own ruling; every line-height is a multiple of `--line` per breakpoint | Text must sit on the ruled lines, and per-row ruling stops small drifts from adding up |
+| 2026-12-22 | Name sizes are fixed per breakpoint (2.75 / 3.75 / 5.5 / 7.25rem), not fluid; the photo sits beside the name from 1100px up | Fluid sizes broke the line grid; checked to fit at 360–1600px |
+| 2026-12-22 | Below 720px the margin collapses to a rule at the left edge, and margin facts become a line above each entry | No room for a margin column on phones |

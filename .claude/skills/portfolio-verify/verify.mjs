@@ -67,7 +67,7 @@ async function open(viewport, opts = {}) {
     }
     scrollTo(0, 0);
   });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1800);
   return { ctx, page };
 }
 

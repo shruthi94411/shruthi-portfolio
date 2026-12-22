@@ -32,8 +32,6 @@ Playwright, then writes:
    but not taste. Critique against `DESIGN.md`.
 2. Treat any non-empty `consoleErrors`, `pageErrors`, `overflow`, `brokenImages`,
    or `bannedFonts` as a bug to fix before showing the user.
-   Note that `bannedFonts` will flag Fraunces and DM Sans until the redesign
-   replaces them. That is expected before Stage 2 of `portfolio-redesign`.
 3. Send the user `hero-desktop.png` and `mobile.png` (SendUserFile, or attach
    them) when asking for approval of a stage.
 
