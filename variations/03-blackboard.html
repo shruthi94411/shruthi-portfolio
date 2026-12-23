@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 Blackboard: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#24382F;--slate2:#2C4438;--chalk:#F2F0E6;--chalk2:#C9D3CB;--yel:#F7E27A;--pink:#F4A6B8;--blue:#9FD3F2;--wood:#7A4E2D}
+*{box-sizing:border-box}body{margin:0;background:#1A2621;color:var(--chalk);font:18px/1.6 "Atkinson Hyperlegible Next",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--yel)}
+.board{position:relative;margin:18px;border:18px solid var(--wood);border-radius:6px;background:radial-gradient(ellipse at 30% 20%,#2F4A3D,transparent 60%),radial-gradient(ellipse at 80% 70%,#2A4236,transparent 55%),var(--slate);
+  box-shadow:inset 0 0 80px rgba(0,0,0,.45),0 20px 40px rgba(0,0,0,.4);min-height:calc(100svh - 36px);overflow:hidden}
+.board::after{content:"";position:absolute;inset:auto 0 0 0;height:16px;background:linear-gradient(#8B5A34,#6B4326);border-top:2px solid #5A381F}
+#draw{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;z-index:1}
+.content{position:relative;z-index:2;pointer-events:none;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px}
+.content a,.content button{pointer-events:auto}
+.date{font:22px "Patrick Hand";color:var(--chalk2)}
+h1{font:700 clamp(48px,8vw,120px)/.95 "Cabin Sketch";margin-top:10px}
+h1 span{display:block;color:var(--yel)}
+.sub{font:26px/1.35 "Patrick Hand";margin-top:22px;max-width:30ch;color:var(--chalk)}
+.eq{font:28px "Patrick Hand";margin-top:26px;color:var(--blue)}
+.photo{transform:rotate(3deg);background:#fff;padding:10px 10px 40px;box-shadow:0 10px 30px rgba(0,0,0,.4);align-self:start;margin-top:30px}
+.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}.photo figcaption{font:22px "Patrick Hand";color:#333;text-align:center;margin-top:6px}
+.tools{position:absolute;right:28px;bottom:30px;z-index:3;display:flex;gap:10px;align-items:center}
+.tools button{font:20px "Patrick Hand";border:2px dashed var(--chalk2);background:rgba(0,0,0,.2);color:var(--chalk);border-radius:10px;padding:6px 14px;cursor:pointer}
+.tools button[aria-pressed=true]{border-style:solid;border-color:var(--c)}
+.tools .sw{width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid transparent;padding:0!important}
+.tools .sw[aria-pressed=true]{border:3px solid #fff!important}
+.hint{position:absolute;left:28px;bottom:30px;z-index:3;font:20px "Patrick Hand";color:var(--chalk2)}
+section{max-width:1100px;margin:0 auto;padding:64px 24px}
+h2{font:700 clamp(36px,5vw,60px) "Cabin Sketch";color:var(--yel);margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.note{border:2px solid var(--chalk2);border-radius:14px 4px 16px 6px;padding:20px;background:rgba(255,255,255,.03);transition:transform .2s}
+.note:hover{transform:rotate(-1deg) scale(1.02)}
+.note h3{font:700 26px "Patrick Hand";color:var(--blue)}.note .w{font:20px "Patrick Hand";color:var(--pink)}
+.note ul{padding-left:20px;margin:10px 0 0}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills button{font:24px "Patrick Hand";color:var(--chalk);background:none;border:2px solid var(--chalk2);border-radius:999px;padding:4px 16px;cursor:pointer}
+.skills button[aria-expanded=true]{background:var(--yel);color:var(--slate);border-color:var(--yel)}
+.skill-out{font:26px/1.4 "Patrick Hand";margin-top:20px;min-height:3em;color:var(--chalk)}
+blockquote{font:34px/1.3 "Patrick Hand";margin:0;border-left:4px solid var(--pink);padding-left:20px}
+.contact{text-align:center}.contact a.mail{font:700 clamp(26px,4.5vw,52px) "Cabin Sketch"}
+@media(max-width:860px){.content{grid-template-columns:1fr}.photo{width:200px}.cols{grid-template-columns:1fr}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="board">
+  <canvas id="draw" aria-hidden="true"></canvas>
+  <div class="content">
+    <div>
+      <p class="date">Lesson 1: Who is your new teacher?</p>
+      <h1>Shruthi <span>Arogyaswamy</span></h1>
+      <p class="sub">Electronics engineer turned Science &amp; Maths educator, and a UX/UI designer. B.Ed, CHRIST University, Bangalore.</p>
+      <p class="eq">engineering + empathy + design = curious children</p>
+    </div>
+    <figure class="photo"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"><figcaption>that's me!</figcaption></figure>
+  </div>
+  <p class="hint">Pick up the chalk: draw anywhere on the board.</p>
+  <div class="tools" role="group" aria-label="Chalk">
+    <button class="sw" style="--c:#F2F0E6" aria-pressed="true" aria-label="White chalk"></button>
+    <button class="sw" style="--c:#F7E27A" aria-pressed="false" aria-label="Yellow chalk"></button>
+    <button class="sw" style="--c:#F4A6B8" aria-pressed="false" aria-label="Pink chalk"></button>
+    <button class="sw" style="--c:#9FD3F2" aria-pressed="false" aria-label="Blue chalk"></button>
+    <button id="wipe">Wipe the board</button>
+  </div>
+</div>
+
+<section>
+  <h2>Where I've taught</h2>
+  <div class="cols">
+    <div class="note"><p class="w">Grades 6–9, Bengaluru</p><h3>B.Ed teaching internship</h3><p>Science &amp; Maths at St. Francis School (ICSE).</p><ul><li>Hands-on, concept-based tasks</li><li>Role-play: acting out molecular behaviour</li><li>Differentiated instruction for mixed-ability classes</li></ul></div>
+    <div class="note"><p class="w">1 year, HSR Layout</p><h3>Footprints Education</h3><p>Pre-primary teacher, HighScope curriculum.</p><ul><li>IEPs for children with autism and ADHD</li><li>Parent communication and progress tracking</li><li>Emotionally safe, playful classrooms</li></ul></div>
+    <div class="note"><p class="w">Ongoing</p><h3>UX/UI design</h3><p>Website and packaging for Thulam Foods in Figma.</p><ul><li>Worksheets for different learning levels</li><li>Materials that simplify complex concepts</li><li>Empathy and accessibility in lesson planning</li></ul></div>
+  </div>
+</section>
+<section>
+  <h2>Pop quiz: what am I good at?</h2>
+  <div class="skills" id="skills">
+    <button aria-expanded="false" data-d="I use theatre and storytelling as teaching tools, helping children build confidence and make meaning through play.">Drama &amp; role-play</button>
+    <button aria-expanded="false" data-d="I make abstract concepts tangible with challenges, experiments and activities that make learners think, not just recall.">Science &amp; maths</button>
+    <button aria-expanded="false" data-d="Learning should move, build and explore: out of their seats and into the problem.">Hands-on learning</button>
+    <button aria-expanded="false" data-d="I don't teach to the average. I find each child's entry point and meet them there.">Differentiation</button>
+    <button aria-expanded="false" data-d="Clarity, empathy and intention, from my UX/UI background.">Visual design</button>
+    <button aria-expanded="false" data-d="Mixed-ability groups across ages, everyone engaged and included.">Group facilitation</button>
+    <button aria-expanded="false" data-d="Children feel safe enough to take risks, make mistakes and grow.">Socio-emotional support</button>
+    <button aria-expanded="false" data-d="Energetic and committed in dynamic, unpredictable environments.">Adaptability</button>
+  </div>
+  <p class="skill-out" id="skill-out" aria-live="polite">Tap a topic to see my answer.</p>
+</section>
+<section>
+  <h2>My teaching philosophy</h2>
+  <blockquote>“The most powerful thing you can give a child is the experience of figuring something out themselves.”</blockquote>
+  <p style="margin-top:20px;max-width:60ch">Curiosity first. Learn by doing. Every child is different. Safety to try and fail. My time in a preschool taught me that trust comes before learning. Always.</p>
+</section>
+<section class="contact">
+  <h2>Homework: say hello</h2>
+  <a class="mail" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a>
+  <p style="margin-top:14px"><a href="tel:+917671963088">+91 76719 63088</a> &nbsp; <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p>
+</section>
+<script>
+const c=document.getElementById('draw'),x=c.getContext('2d');let col='#F2F0E6',down=false,lx,ly;
+function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;const img=c.width?x.getImageData(0,0,c.width,c.height):null;c.width=r.width*d;c.height=r.height*d;x.scale(d,d);if(img)x.putImageData(img,0,0)}
+size();addEventListener('resize',size);
+function chalk(a,b,e,f){x.strokeStyle=col;x.lineCap='round';
+  for(let i=0;i<3;i++){x.globalAlpha=.35+Math.random()*.4;x.lineWidth=2+Math.random()*3;x.beginPath();x.moveTo(a+Math.random()*2,b+Math.random()*2);x.lineTo(e+Math.random()*2,f+Math.random()*2);x.stroke()}x.globalAlpha=1}
+const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.addEventListener('pointerdown',e=>{down=true;[lx,ly]=pos(e);c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!down)return;const[a,b]=pos(e);chalk(lx,ly,a,b);lx=a;ly=b});
+c.addEventListener('pointerup',()=>down=false);
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{col=getComputedStyle(b).getPropertyValue('--c').trim();document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b))}));
+document.getElementById('wipe').onclick=()=>{let a=0;const t=setInterval(()=>{x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,c.width,c.height);x.restore();if(++a>10)clearInterval(t)},40)};
+// a little demo doodle so the board doesn't look empty
+(()=>{const r=c.getBoundingClientRect();col='#9FD3F2';let px=r.width*.58,py=r.height*.78;for(let t=0;t<=60;t++){const nx=r.width*.58+t*4,ny=r.height*.78-Math.sin(t/6)*28;chalk(px,py,nx,ny);px=nx;py=ny}col='#F2F0E6'})();
+const out=document.getElementById('skill-out');
+document.querySelectorAll('#skills button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#skills button').forEach(o=>o.setAttribute('aria-expanded',o===b));out.textContent=b.dataset.d}));
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 Sticker bento: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDE7FF;--ink:#1F1638;--lime:#C8F169;--pink:#FF8DC7;--blue:#7CC6FF;--orange:#FFA94D;--violet:#8B5CF6;--white:#FFFFFF}
+html{overflow-x:clip}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.grid{max-width:1240px;margin:0 auto;padding:clamp(12px,2vw,24px);display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(130px,auto);gap:14px}
+.t{border-radius:28px;padding:24px;position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.t:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.name{grid-column:span 4;grid-row:span 2;background:var(--white);display:flex;flex-direction:column;justify-content:space-between}
+.name h1{font:900 clamp(44px,6.5vw,96px)/.9 Gabarito;letter-spacing:-.03em}
+.name p{font-size:20px;max-width:34ch}
+.photo{grid-column:span 2;grid-row:span 2;padding:0;background:var(--pink)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stat{grid-column:span 2;background:var(--lime)}.stat b{font:900 52px/1 Gabarito;display:block}
+.stat.s2{background:var(--blue)}.stat.s3{background:var(--orange)}
+.flip{grid-column:span 2;grid-row:span 2;padding:0;background:transparent;border:0;box-shadow:none;perspective:1200px;cursor:pointer}
+.flip:hover{transform:none;box-shadow:none}
+.flip .in{position:relative;width:100%;height:100%;min-height:280px;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.back{transform:rotateY(180deg);background:var(--white)}
+.front.f1{background:var(--violet);color:#fff}.front.f2{background:var(--orange)}.front.f3{background:var(--blue)}
+.front h3{font:900 34px/1 Gabarito}.front small{font-weight:600}
+.back ul{padding-left:18px;margin:8px 0 0;font-size:15px}.back h3{font:700 20px Gabarito}
+.skills{grid-column:span 4;background:var(--white)}
+.skills h2,.quote h2{font:900 30px Gabarito;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-weight:600;background:var(--bg);transition:background .15s,transform .15s}
+.pills span:hover{background:var(--lime);transform:rotate(-3deg)}
+.quote{grid-column:span 2;background:var(--ink);color:#fff}
+.quote p{font:700 22px/1.3 Gabarito}
+.contact{grid-column:span 6;background:var(--lime);display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}
+.contact a.mail{font:900 clamp(26px,4.5vw,56px) Gabarito;text-decoration:none}
+body{position:relative}.stickers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:20}.sticker{pointer-events:auto;position:absolute;z-index:20;cursor:grab;user-select:none;touch-action:none;font:900 18px Gabarito;display:grid;place-items:center;filter:drop-shadow(3px 4px 0 rgba(31,22,56,.35));transition:transform .15s}
+.sticker:active{cursor:grabbing;transform:scale(1.1) rotate(4deg)}
+.st1{width:92px;height:92px;background:var(--orange);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.st2{padding:10px 16px;background:var(--pink);border:3px solid var(--ink);border-radius:99px;transform:rotate(-8deg)}
+.st3{width:86px;height:86px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);font-size:14px;text-align:center;line-height:1.05}
+.st4{padding:8px 14px;background:var(--blue);border:3px solid var(--ink);border-radius:14px;transform:rotate(6deg)}
+.hint{text-align:center;padding:8px 0 30px;font-weight:600;color:#5A4E80}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.name,.skills,.contact{grid-column:span 2}.photo{grid-column:span 2;height:360px}.stat,.quote,.flip{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="grid" id="grid">
+  <div class="t name"><h1>Hi, I'm Shruthi Arogyaswamy</h1><p>Electronics engineer turned Science &amp; Maths educator, and a UX/UI designer, in Bangalore.</p></div>
+  <div class="t photo"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"></div>
+  <div class="t stat"><b>Grades 6–9</b>Science &amp; Maths in my B.Ed internship</div>
+  <div class="t stat s2"><b>1 year</b>teaching preschoolers at Footprints Education</div>
+  <div class="t stat s3"><b>2019–23</b>B.Tech, Electronics &amp; Communication, BVRIT Hyderabad</div>
+  <button class="t flip" aria-pressed="false"><div class="in"><div class="face front f1"><small>Tap to flip</small><h3>B.Ed internship</h3><small>CHRIST University</small></div>
+    <div class="face back"><h3>St. Francis School (ICSE)</h3><ul><li>Concept-based, hands-on tasks</li><li>Role-play for molecular behaviour</li><li>Differentiated instruction</li><li>Five-school immersion programme</li></ul></div></div></button>
+  <button class="t flip" aria-pressed="false"><div class="in"><div class="face front f2"><small>Tap to flip</small><h3>Footprints Education</h3><small>Pre-primary teacher</small></div>
+    <div class="face back"><h3>HSR Layout, Bangalore</h3><ul><li>HighScope curriculum</li><li>IEPs for autism and ADHD</li><li>Warm, consistent relationships</li><li>Parent communication</li></ul></div></div></button>
+  <button class="t flip" aria-pressed="false"><div class="in"><div class="face front f3"><small>Tap to flip</small><h3>UX/UI design</h3><small>Ongoing</small></div>
+    <div class="face back"><h3>Thulam Foods, in Figma</h3><ul><li>Website and product packaging</li><li>Worksheets for different levels</li><li>Materials that simplify concepts</li><li>Accessible lesson design</li></ul></div></div></button>
+  <div class="t skills"><h2>What I'm good at</h2><div class="pills"><span>Drama &amp; role-play</span><span>Science &amp; maths</span><span>Hands-on learning</span><span>Differentiated instruction</span><span>Visual design</span><span>Group facilitation</span><span>Socio-emotional support</span><span>Adaptability</span></div></div>
+  <div class="t quote"><h2>I believe</h2><p>“The most powerful thing you can give a child is the experience of figuring something out themselves.”</p></div>
+  <div class="t contact"><a class="mail" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a><p><a href="tel:+917671963088">+91 76719 63088</a> · <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p></div>
+</div>
+<p class="hint">Psst: the stickers are draggable. Decorate the page.</p>
+<div class="stickers">
+<div class="sticker st1" style="left:62%;top:40px" aria-hidden="true"></div>
+<div class="sticker st2" style="left:6%;top:250px" aria-hidden="true">curious!</div>
+<div class="sticker st3" style="left:88%;top:520px" aria-hidden="true">trust before learning</div>
+<div class="sticker st4" style="left:3%;top:640px" aria-hidden="true">E = mc²</div>
+</div>
+<script>
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{f.classList.toggle('on');f.setAttribute('aria-pressed',f.classList.contains('on'))}));
+document.querySelectorAll('.sticker').forEach(s=>{let ox,oy,on=false;
+  s.addEventListener('pointerdown',e=>{on=true;ox=e.clientX-s.offsetLeft;oy=e.clientY-s.offsetTop;s.setPointerCapture(e.pointerId)});
+  s.addEventListener('pointermove',e=>{if(!on)return;s.style.left=(e.clientX-ox)+'px';s.style.top=(e.clientY-oy)+'px'});
+  s.addEventListener('pointerup',()=>on=false)});
+</script>
+</body>
+</html>

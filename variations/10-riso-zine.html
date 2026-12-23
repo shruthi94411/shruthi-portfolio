@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Riso zine: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1F7;--pink:#FF48B0;--blue:#0078BF;--yellow:#FFE800;--ink:#22223B}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Work Sans",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,p{margin:0}a{color:var(--blue)}
+.cover{position:relative;min-height:100svh;overflow:hidden;padding:clamp(20px,4vw,56px);display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.issue{position:absolute;top:24px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;font:400 14px "Archivo Black";color:var(--blue)}
+.mis{position:relative;font:400 clamp(60px,11vw,170px)/.84 "Archivo Black";letter-spacing:-.02em;text-transform:uppercase}
+.mis .p,.mis .b{display:block}
+.mis .b{color:var(--blue);mix-blend-mode:multiply}
+.mis .p{position:absolute;inset:0;color:var(--pink);mix-blend-mode:multiply;transform:translate(var(--dx,6px),var(--dy,4px));transition:transform .12s}
+.tag{margin-top:26px;font-size:22px;max-width:30ch}
+.tag em{background:var(--yellow);font-style:normal;padding:0 4px}
+.pic{position:relative;width:min(100%,440px);aspect-ratio:3/4;justify-self:center}
+.pic .layer{position:absolute;inset:0;background:url(avatar.jpeg) center 30%/cover;border-radius:50% 50% 0 0}
+.pic .l1{filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;opacity:.9}
+.pic .l2{background:var(--pink);mix-blend-mode:multiply;opacity:.55;transform:translate(var(--dx,10px),var(--dy,-6px));transition:transform .12s;
+ -webkit-mask:radial-gradient(circle,#000 1.6px,transparent 2px) 0 0/7px 7px;mask:radial-gradient(circle,#000 1.6px,transparent 2px) 0 0/7px 7px}
+.pic .l3{background:var(--yellow);mix-blend-mode:multiply;border-radius:50%;width:40%;height:auto;aspect-ratio:1;left:-14%;top:auto;bottom:6%;inset:auto auto 6% -14%}
+.sticker{position:absolute;right:-6%;top:8%;width:120px;aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;font:400 15px/1.1 "Archivo Black";transform:rotate(12deg);mix-blend-mode:multiply;padding:12px}
+.strip{background:var(--blue);color:var(--paper);padding:18px clamp(20px,4vw,56px);font:400 clamp(20px,2.6vw,32px) "Archivo Black";display:flex;gap:30px;flex-wrap:wrap}
+.strip span:nth-child(2n){color:var(--yellow)}
+.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:4px solid var(--ink)}
+.spread article{padding:36px clamp(18px,3vw,36px);border-right:4px solid var(--ink);position:relative;cursor:default;transition:background .2s}
+.spread article:last-child{border-right:0}
+.spread article:hover{background:var(--yellow)}
+.spread .n{font:400 72px/1 "Archivo Black";color:var(--pink);mix-blend-mode:multiply}
+.spread h3{font:400 26px/1.1 "Archivo Black";margin:10px 0}
+.spread ul{padding-left:18px;margin:8px 0 0}
+.big{padding:80px clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border-top:4px solid var(--ink)}
+.big blockquote{margin:0;font:400 clamp(30px,4.4vw,60px)/1 "Archivo Black";color:var(--pink);mix-blend-mode:multiply;text-transform:uppercase}
+.list{display:flex;flex-wrap:wrap;gap:10px}
+.list span{font:400 18px "Archivo Black";padding:8px 14px;border:3px solid var(--blue);color:var(--blue);transition:background .15s,color .15s;cursor:default}
+.list span:hover{background:var(--blue);color:var(--paper)}
+.back{background:var(--pink);color:var(--paper);padding:60px clamp(20px,4vw,56px)}
+.back a{color:var(--paper)}.back a.mail{font:400 clamp(26px,5vw,72px) "Archivo Black";text-decoration-color:var(--yellow)}
+.back p{margin-top:16px}
+@media(max-width:860px){.cover{grid-template-columns:1fr;padding-top:70px}.pic{width:70%}.spread,.big{grid-template-columns:1fr}.spread article{border-right:0;border-bottom:4px solid var(--ink)}}
+</style>
+</head>
+<body>
+<header class="cover" id="cover">
+  <div class="issue"><span>Issue no. 1</span><span>Bangalore</span></div>
+  <div>
+    <h1 class="mis" aria-label="Shruthi Arogyaswamy"><span class="b">Shruthi<br>Arogya&shy;swamy</span><span class="p" aria-hidden="true">Shruthi<br>Arogya&shy;swamy</span></h1>
+    <p class="tag">An electronics engineer who became a <em>Science &amp; Maths educator</em> and a UX/UI designer. A zine about curious children.</p>
+  </div>
+  <div class="pic"><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="sticker">trust before learning</div></div>
+</header>
+<div class="strip"><span>Curiosity first</span><span>Learn by doing</span><span>Every child is different</span><span>Safe to try and fail</span></div>
+<section class="spread">
+  <article><p class="n">A</p><h3>B.Ed internship</h3><p>CHRIST University. Science &amp; Maths, Grades 6–9 at St. Francis School (ICSE), Bengaluru.</p><ul><li>Role-play for molecular behaviour</li><li>Concept-based, hands-on tasks</li><li>Differentiated instruction</li></ul></article>
+  <article><p class="n">B</p><h3>Footprints Education</h3><p>Pre-primary teacher for 1 year, HSR Layout, Bangalore.</p><ul><li>HighScope curriculum</li><li>IEPs for autism and ADHD</li><li>Warm, safe classrooms</li></ul></article>
+  <article><p class="n">C</p><h3>UX/UI design</h3><p>Thulam Foods website and packaging, in Figma. Plus worksheets for different learning levels.</p><ul><li>Wireframes to high-fidelity UI</li><li>Clear classroom materials</li><li>Accessible lesson design</li></ul></article>
+</section>
+<section class="big">
+  <blockquote>“Figuring something out themselves.”</blockquote>
+  <div><p style="margin-bottom:18px">I believe the most powerful thing you can give a child is the experience of figuring something out themselves. B.Tech in ECE (BVRIT Hyderabad, 2019–2023), now B.Ed at CHRIST University.</p>
+  <div class="list"><span>Drama</span><span>Science &amp; maths</span><span>Hands-on</span><span>Differentiation</span><span>Visual design</span><span>Group facilitation</span><span>Socio-emotional</span><span>Adaptability</span></div></div>
+</section>
+<footer class="back"><a class="mail" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a><p><a href="tel:+917671963088">+91 76719 63088</a> &nbsp; <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p></footer>
+<script>
+// misregistration follows the pointer, like a print run slipping
+const cover=document.getElementById('cover');
+cover.addEventListener('pointermove',e=>{const r=cover.getBoundingClientRect();const dx=((e.clientX-r.left)/r.width-.5)*24,dy=((e.clientY-r.top)/r.height-.5)*18;
+  document.documentElement.style.setProperty('--dx',dx.toFixed(1)+'px');document.documentElement.style.setProperty('--dy',dy.toFixed(1)+'px')});
+cover.addEventListener('pointerleave',()=>{document.documentElement.style.removeProperty('--dx');document.documentElement.style.removeProperty('--dy')});
+</script>
+</body>
+</html>

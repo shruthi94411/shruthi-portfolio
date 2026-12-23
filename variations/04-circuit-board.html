@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Circuit board: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pcb:#0D3B2C;--pcb2:#0A3024;--cu:#D9A54A;--cu2:#8C6A2E;--silk:#EAF2EC;--led:#7CFFB2;--ledr:#FF6B5B;--muted:#9CC0AE}
+*{box-sizing:border-box}body{margin:0;background:var(--pcb2);color:var(--silk);font:17px/1.6 "IBM Plex Sans",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--cu)}
+.board{position:relative;min-height:100svh;background:
+ radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 1.5px) 0 0/22px 22px,var(--pcb);overflow:hidden}
+svg.traces{position:absolute;inset:0;width:100%;height:100%}
+.trace{fill:none;stroke:var(--cu2);stroke-width:3}
+.pulse{fill:none;stroke:var(--led);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:40 2000;stroke-dashoffset:2040;filter:drop-shadow(0 0 6px var(--led));opacity:0}
+.pulse.go{opacity:1;animation:run 1.2s linear forwards}
+@keyframes run{to{stroke-dashoffset:0}}
+.pad{fill:var(--cu);stroke:#6B4F1F;stroke-width:2}
+.chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,80vw);background:#15171A;border-radius:10px;padding:26px 28px;box-shadow:0 0 0 2px #2B2F33,0 20px 50px rgba(0,0,0,.5);z-index:2}
+.chip::before,.chip::after{content:"";position:absolute;top:24px;bottom:24px;width:10px;background:repeating-linear-gradient(var(--cu) 0 8px,transparent 8px 18px)}
+.chip::before{left:-10px}.chip::after{right:-10px}
+.chip .ref{font:700 13px "Chakra Petch";color:var(--muted);letter-spacing:.08em}
+.chip h1{font:700 clamp(32px,5vw,52px)/1 "Chakra Petch";margin-top:8px}
+.chip .row{display:flex;gap:16px;align-items:center;margin-top:16px}
+.chip img{width:84px;height:84px;object-fit:cover;border-radius:6px;filter:saturate(1.1)}
+.chip p{color:#C9D6CF;font-size:15px}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;left:14px;top:14px;background:#33383C;box-shadow:inset 0 0 0 2px #4A5055}
+.parts{position:absolute;inset:0;z-index:3;pointer-events:none}
+.part{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:10px;background:#101E18;border:2px solid var(--cu2);color:var(--silk);border-radius:8px;padding:10px 14px;font:700 15px "Chakra Petch";text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
+.part:hover,.part:focus-visible{border-color:var(--led);transform:translateY(-2px)}
+.part i{width:12px;height:12px;border-radius:50%;background:#244A38;box-shadow:inset 0 0 0 2px #3C6B55;transition:.2s}
+.part.lit i{background:var(--led);box-shadow:0 0 12px var(--led)}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:600 14px "Chakra Petch";color:var(--muted);z-index:3}
+main{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+section{padding:56px 0;border-bottom:1px dashed #2C5A47}
+h2{font:700 clamp(30px,4vw,46px) "Chakra Petch";display:flex;align-items:center;gap:14px;margin-bottom:24px}
+h2 i{width:16px;height:16px;border-radius:50%;background:#244A38;transition:.3s}
+section.on h2 i{background:var(--led);box-shadow:0 0 14px var(--led)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mod{background:#123327;border:1px solid #2C5A47;border-radius:10px;padding:20px;position:relative}
+.mod .ref{font:700 12px "Chakra Petch";color:var(--cu)}.mod h3{font:700 22px "Chakra Petch";margin:4px 0 8px}
+.mod ul{padding-left:18px;margin:8px 0 0;color:#C9D6CF;font-size:15px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.spec button{font:inherit;color:inherit;text-align:left;background:#123327;border:1px solid #2C5A47;border-radius:10px;padding:14px;cursor:pointer;transition:.2s}
+.spec button:hover,.spec button[aria-pressed=true]{border-color:var(--led);background:#164233}
+.spec b{display:block;font:700 18px "Chakra Petch"}.spec span{font-size:13px;color:var(--muted)}
+.readout{margin-top:16px;background:#071A13;border:1px solid #2C5A47;border-radius:10px;padding:16px 18px;font:600 16px "Chakra Petch";color:var(--led);min-height:56px}
+blockquote{margin:0;font:700 clamp(22px,3vw,32px)/1.3 "Chakra Petch"}
+.contact a.mail{font:700 clamp(24px,4vw,44px) "Chakra Petch"}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}.spec{grid-template-columns:1fr 1fr}.part span{display:none}}
+</style>
+</head>
+<body>
+<div class="board" id="board">
+  <svg class="traces" id="svg" aria-hidden="true"></svg>
+  <div class="chip"><span class="dot"></span>
+    <p class="ref">U1 &nbsp; EDUCATOR / ENGINEER / DESIGNER</p>
+    <h1>Shruthi Arogyaswamy</h1>
+    <div class="row"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"><p>B.Tech in Electronics &amp; Communication Engineering, now a B.Ed Science &amp; Maths educator at CHRIST University, Bangalore. Also a UX/UI designer.</p></div>
+  </div>
+  <div class="parts" id="parts">
+    <a class="part" href="#experience" data-x=".14" data-y=".22"><i></i><span>Experience</span></a>
+    <a class="part" href="#strengths" data-x=".86" data-y=".22"><i></i><span>Strengths</span></a>
+    <a class="part" href="#philosophy" data-x=".14" data-y=".8"><i></i><span>Philosophy</span></a>
+    <a class="part" href="#contact" data-x=".86" data-y=".8"><i></i><span>Contact</span></a>
+  </div>
+  <p class="hint">Hover a component to send a signal. Click to go there.</p>
+</div>
+<main>
+  <section id="experience"><h2><i></i>Experience</h2>
+    <div class="grid3">
+      <div class="mod"><p class="ref">R1 · Grades 6–9</p><h3>B.Ed internship</h3><p>Science &amp; Maths at St. Francis School (ICSE), Bengaluru.</p><ul><li>Concept-based, hands-on tasks</li><li>Role-play for molecular behaviour</li><li>Differentiated instruction</li></ul></div>
+      <div class="mod"><p class="ref">C1 · 1 year</p><h3>Footprints Education</h3><p>Pre-primary teacher, HSR Layout, Bangalore.</p><ul><li>HighScope curriculum</li><li>IEPs for autism and ADHD</li><li>Parent communication</li></ul></div>
+      <div class="mod"><p class="ref">L1 · ongoing</p><h3>UX/UI design</h3><p>Thulam Foods website and packaging, in Figma.</p><ul><li>Levelled worksheets</li><li>Clear classroom materials</li><li>Accessible lesson design</li></ul></div>
+    </div>
+  </section>
+  <section id="strengths"><h2><i></i>Strengths</h2>
+    <div class="spec" id="spec">
+      <button data-d="Theatre and storytelling as teaching tools: confidence and meaning through play."><b>Drama</b><span>role-play</span></button>
+      <button data-d="Abstract concepts made tangible: experiments that make learners think, not recall."><b>Sci &amp; Maths</b><span>education</span></button>
+      <button data-d="Out of their seats and into the problem."><b>Hands-on</b><span>active learning</span></button>
+      <button data-d="Each child's entry point, met where they are."><b>Differentiate</b><span>instruction</span></button>
+      <button data-d="Clarity, empathy and intention from UX/UI."><b>Visual</b><span>design</span></button>
+      <button data-d="Mixed-ability groups, everyone engaged and included."><b>Groups</b><span>facilitation</span></button>
+      <button data-d="Safe enough to take risks, make mistakes and grow."><b>Care</b><span>socio-emotional</span></button>
+      <button data-d="Full commitment in dynamic, unpredictable environments."><b>Adapt</b><span>initiative</span></button>
+    </div>
+    <p class="readout" id="readout" aria-live="polite">&gt; select a strength to read its spec</p>
+  </section>
+  <section id="philosophy"><h2><i></i>Philosophy</h2>
+    <blockquote>“The most powerful thing you can give a child is the experience of figuring something out themselves.”</blockquote>
+    <p style="margin-top:16px;color:#C9D6CF">Curiosity first. Learn by doing. Every child is different. Safety to try and fail. Trust comes before learning. Always.</p>
+  </section>
+  <section id="contact" class="contact"><h2><i></i>Contact</h2>
+    <a class="mail" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a>
+    <p style="margin-top:10px"><a href="tel:+917671963088">+91 76719 63088</a> · <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p>
+  </section>
+</main>
+<script>
+const board=document.getElementById('board'),svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
+function layout(){
+  svg.innerHTML='';const W=board.clientWidth,H=board.clientHeight,cx=W/2,cy=H/2;
+  // background decorative traces
+  for(let i=0;i<14;i++){const y=H*(i+1)/15,p=document.createElementNS(NS,'path');const x1=i%2?0:W,x2=i%2?W*.3:W*.7;p.setAttribute('d',`M${x1} ${y} H${x2} l20 20`);p.setAttribute('class','trace');p.style.opacity=.35;svg.appendChild(p)}
+  document.querySelectorAll('.part').forEach(a=>{
+    const x=W*a.dataset.x,y=H*a.dataset.y;a.style.left=(x-a.offsetWidth/2)+'px';a.style.top=(y-a.offsetHeight/2)+'px';
+    const ex=cx+(x<cx?-230:230),ey=cy+(y<cy?-40:40);const d=`M${x} ${y} V${(y+ey)/2} H${ex} V${ey}`;
+    const t=document.createElementNS(NS,'path');t.setAttribute('d',d);t.setAttribute('class','trace');svg.appendChild(t);
+    const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','pulse');svg.appendChild(p);a._pulse=p;
+    [[x,y],[ex,ey]].forEach(([px,py])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',px);c.setAttribute('cy',py);c.setAttribute('r',6);c.setAttribute('class','pad');svg.appendChild(c)});
+  });
+}
+layout();addEventListener('resize',layout);
+document.querySelectorAll('.part').forEach(a=>{const fire=()=>{a._pulse.classList.remove('go');void a._pulse.getBBox();a._pulse.classList.add('go');a.classList.add('lit');setTimeout(()=>a.classList.remove('lit'),1400)};a.addEventListener('mouseenter',fire);a.addEventListener('focus',fire)});
+let k=0;const parts=[...document.querySelectorAll('.part')];setInterval(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;parts[k++%4].dispatchEvent(new Event('mouseenter'))},1800);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.3});document.querySelectorAll('main section').forEach(s=>io.observe(s));
+const ro=document.getElementById('readout');document.querySelectorAll('#spec button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#spec button').forEach(o=>o.setAttribute('aria-pressed',o===b));ro.textContent='> '+b.dataset.d}));
+</script>
+</body>
+</html>

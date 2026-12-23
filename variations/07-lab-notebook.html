@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Lab notebook: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAFCFF;--grid:#D7E6F5;--grid2:#B9D1EA;--ink:#1B2433;--pen:#1C4FD8;--red:#D9364C;--green:#1E8F5A;--hl:#FFF27A}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:18px/1.6 "IBM Plex Serif",serif;
+ background:linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/100px 100px,linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/100px 100px,
+ linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,var(--paper)}
+h1,h2,h3,p{margin:0}a{color:var(--pen)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+.hand{font-family:Caveat;color:var(--pen)}
+.head{display:grid;grid-template-columns:1fr 240px;gap:30px;align-items:start}
+.exp{font:700 26px Caveat;color:var(--red)}
+h1{font:600 clamp(40px,6vw,76px)/1.02 "IBM Plex Serif";margin-top:6px;letter-spacing:-.02em}
+.aim{margin-top:18px;font-size:20px;max-width:46ch}.aim b{font:700 28px Caveat;color:var(--pen);margin-right:8px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 2px}
+.specimen{position:relative;background:#fff;padding:12px;box-shadow:0 8px 22px rgba(0,0,0,.12);transform:rotate(2deg);cursor:grab;touch-action:none;user-select:none}
+.specimen::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,230,120,.8)}
+.specimen img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none}
+.specimen p{font:700 22px Caveat;text-align:center;margin-top:6px}
+h2{display:flex;align-items:baseline;gap:12px;font:700 40px Caveat;color:var(--pen);margin:64px 0 18px;border-bottom:2px solid var(--pen);padding-bottom:4px}
+h2 small{font:400 15px "IBM Plex Serif";color:#6A7486}
+.graph{background:#fff;border:2px solid var(--ink);padding:16px;position:relative}
+.graph svg{width:100%;height:auto;display:block;overflow:visible}
+.pt{cursor:pointer}.pt circle{fill:#fff;stroke:var(--red);stroke-width:3;transition:r .2s}.pt:hover circle,.pt.on circle{r:11;fill:var(--red)}
+.obs{margin-top:14px;font-size:17px;min-height:4.8em;border-left:4px solid var(--red);padding-left:14px}
+.obs b{font:700 24px Caveat;color:var(--red);display:block}
+.app{columns:2;gap:40px;padding:0;margin:0;list-style:none}
+.app li{break-inside:avoid;margin-bottom:10px}
+.app label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.app input{appearance:none;width:22px;height:22px;border:2px solid var(--ink);margin-top:5px;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.app input:checked{background:var(--green);border-color:var(--green)}.app input:checked::after{content:"✓";color:#fff;font-weight:700;font-size:15px}
+.app span b{display:block}.app span small{color:#4F596B;font-size:15px}
+.count{font:700 26px Caveat;color:var(--green);margin-top:10px}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.method div{background:#fff;border:2px solid var(--ink);padding:18px;box-shadow:6px 6px 0 var(--grid2)}
+.method h3{font-size:20px}.method .hand{font-size:22px}
+.method ul{padding-left:18px;margin:8px 0 0;font-size:16px}
+.concl{font:700 clamp(30px,4vw,44px)/1.2 Caveat;color:var(--ink)}
+.concl-btn{margin-top:14px;font:700 22px Caveat;background:var(--hl);border:2px solid var(--ink);padding:6px 16px;cursor:pointer}
+.hidden-c{display:none;margin-top:14px}.hidden-c.show{display:block;animation:in .4s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:820px){.head{grid-template-columns:1fr}.specimen{width:200px}.app{columns:1}.method{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <p class="exp">Experiment no. 1: who is this educator?</p>
+      <h1>Shruthi Arogyaswamy</h1>
+      <p class="aim"><b>Aim:</b>to find out what happens when an <mark>Electronics &amp; Communication engineer</mark> becomes a <mark>Science &amp; Maths educator</mark> and a UX/UI designer.</p>
+    </div>
+    <figure class="specimen" id="spec" style="margin:0"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"><p>specimen: drag me</p></figure>
+  </div>
+
+  <h2>Observations <small>hover or tap the points</small></h2>
+  <div class="graph">
+    <svg viewBox="0 0 800 260" role="img" aria-label="Journey graph from engineering to teaching">
+      <line x1="40" y1="220" x2="780" y2="220" stroke="#1B2433" stroke-width="2"/><line x1="40" y1="220" x2="40" y2="10" stroke="#1B2433" stroke-width="2"/>
+      <text x="780" y="248" text-anchor="end" font-family="Caveat" font-size="22" fill="#1C4FD8">time →</text>
+      <text x="10" y="20" font-family="Caveat" font-size="22" fill="#1C4FD8" transform="rotate(-90 22 120)">time with children ↑</text>
+      <path d="M60 200 C 220 190, 260 150, 330 130 S 520 80, 600 60 S 720 30, 760 24" fill="none" stroke="#1C4FD8" stroke-width="3" stroke-dasharray="6 6"/>
+      <g class="pt on" data-t="2019–2023: B.Tech" data-d="Electronics &amp; Communication Engineering at BVRIT Hyderabad College of Engineering for Women (JNTU). Signals, systems and first-principles problem-solving." tabindex="0"><circle cx="100" cy="196" r="8"/></g>
+      <g class="pt" data-t="1 year: Footprints Education" data-d="Pre-primary teacher in HSR Layout. HighScope curriculum and IEPs for children with autism and ADHD. Trust comes before learning." tabindex="0"><circle cx="330" cy="130" r="8"/></g>
+      <g class="pt" data-t="Now: B.Ed, CHRIST University" data-d="Physical Science and Mathematics, with the IBEC pathway. Taught Grades 6–9 at St. Francis School (ICSE) in the internship." tabindex="0"><circle cx="560" cy="70" r="8"/></g>
+      <g class="pt" data-t="Ongoing: UX/UI design" data-d="Thulam Foods website and packaging in Figma; worksheets and classroom materials designed for different learning levels." tabindex="0"><circle cx="740" cy="28" r="8"/></g>
+    </svg>
+    <p class="obs" id="obs" aria-live="polite"><b>2019–2023: B.Tech</b>Electronics &amp; Communication Engineering at BVRIT Hyderabad College of Engineering for Women (JNTU). Signals, systems and first-principles problem-solving.</p>
+  </div>
+
+  <h2>Apparatus <small>tick what your school needs</small></h2>
+  <ul class="app" id="app">
+    <li><label><input type="checkbox"><span><b>Drama &amp; role-play</b><small>Theatre and storytelling as teaching tools.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Science &amp; maths education</b><small>Abstract ideas made tangible.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Hands-on learning</b><small>Out of their seats and into the problem.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Differentiated instruction</b><small>Every child's entry point.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Visual &amp; creative design</b><small>Clarity, empathy and intention.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Group facilitation</b><small>Mixed-ability groups, all included.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Socio-emotional support</b><small>Safe to take risks and grow.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Adaptability &amp; initiative</b><small>Full commitment in any role.</small></span></label></li>
+  </ul>
+  <p class="count" id="count">0 of 8 ticked. I bring all eight.</p>
+
+  <h2>Method <small>where I've taught</small></h2>
+  <div class="method">
+    <div><p class="hand">Grades 6–9</p><h3>B.Ed internship</h3><ul><li>St. Francis School (ICSE)</li><li>Role-play for molecular behaviour</li><li>Concept-based, hands-on tasks</li></ul></div>
+    <div><p class="hand">1 year</p><h3>Footprints Education</h3><ul><li>HighScope curriculum</li><li>IEPs for autism and ADHD</li><li>Parent communication</li></ul></div>
+    <div><p class="hand">Ongoing</p><h3>UX/UI design</h3><ul><li>Thulam Foods, in Figma</li><li>Levelled worksheets</li><li>Accessible lesson design</li></ul></div>
+  </div>
+
+  <h2>Conclusion</h2>
+  <p class="concl">“The most powerful thing you can give a child is the experience of figuring something out themselves.”</p>
+  <button class="concl-btn" id="cb" aria-expanded="false">Reveal how to reach me</button>
+  <div class="hidden-c" id="hc"><p style="font-size:22px"><a href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a><br><a href="tel:+917671963088">+91 76719 63088</a> · <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p></div>
+</div>
+<script>
+const obs=document.getElementById('obs');
+document.querySelectorAll('.pt').forEach(g=>{const show=()=>{document.querySelectorAll('.pt').forEach(o=>o.classList.toggle('on',o===g));obs.innerHTML=`<b>${g.dataset.t}</b>${g.dataset.d}`};g.addEventListener('mouseenter',show);g.addEventListener('click',show);g.addEventListener('focus',show)});
+const boxes=[...document.querySelectorAll('#app input')],count=document.getElementById('count');
+boxes.forEach(b=>b.addEventListener('change',()=>{const n=boxes.filter(x=>x.checked).length;count.textContent=n===8?'8 of 8. Experiment successful!':`${n} of 8 ticked. I bring all eight.`}));
+cb.onclick=()=>{hc.classList.toggle('show');cb.setAttribute('aria-expanded',hc.classList.contains('show'))};
+const s=document.getElementById('spec');let dx,dy,drag=false,ox=0,oy=0;
+s.addEventListener('pointerdown',e=>{drag=true;dx=e.clientX-ox;dy=e.clientY-oy;s.setPointerCapture(e.pointerId);s.style.cursor='grabbing'});
+s.addEventListener('pointermove',e=>{if(!drag)return;ox=e.clientX-dx;oy=e.clientY-dy;s.style.transform=`translate(${ox}px,${oy}px) rotate(${2+ox/60}deg)`});
+s.addEventListener('pointerup',()=>{drag=false;s.style.cursor='grab'});
+</script>
+</body>
+</html>

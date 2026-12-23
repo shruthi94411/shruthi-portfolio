@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 Picture book: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#BFE6FF;--sun:#FFD447;--grass:#7ED8A0;--berry:#FF6F91;--plum:#5B4B8A;--ink:#2B2340;--page:#FFFFFF}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:linear-gradient(#BFE6FF,#E6F6FF 60%,#CFF3DD);color:var(--ink);font:18px/1.55 Nunito,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}a{color:var(--plum)}
+.scene{position:fixed;inset:0;pointer-events:none}
+.sunball{position:absolute;right:8vw;top:6vh;width:110px;height:110px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 18px rgba(255,212,71,.25);animation:bob 6s ease-in-out infinite}
+.hill{position:absolute;bottom:-20vh;border-radius:50%;background:var(--grass)}
+.h1{left:-10vw;width:70vw;height:40vh}.h2{right:-15vw;width:80vw;height:46vh;background:#62C98A}
+.cloud{position:absolute;height:40px;width:120px;background:#fff;border-radius:40px;opacity:.9;animation:drift 40s linear infinite}
+.cloud::before{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:#fff;left:22px;top:-26px}
+@keyframes bob{50%{transform:translateY(10px)}}@keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(110vw)}}
+.book{position:relative;width:min(1000px,94vw);height:min(620px,78svh);margin:6vh auto 0;perspective:2200px}
+.page{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:var(--page);border-radius:22px;box-shadow:0 30px 60px -20px rgba(43,35,64,.35);overflow:hidden;
+  transform-origin:left center;transition:transform .8s cubic-bezier(.6,.05,.3,1),opacity .4s;backface-visibility:hidden}
+.page.gone{transform:rotateY(-110deg);opacity:0;pointer-events:none}
+.page.wait{opacity:0;pointer-events:none}
+.page::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.07),transparent)}
+.side{padding:clamp(20px,4vw,48px);overflow:auto}
+.art{display:grid;place-items:center;position:relative}
+.art.a1{background:var(--sun)}.art.a2{background:var(--berry)}.art.a3{background:var(--grass)}.art.a4{background:var(--plum)}.art.a5{background:#7FC8F8}
+.blob{width:72%;aspect-ratio:1;border-radius:46% 54% 60% 40%/50% 45% 55% 50%;overflow:hidden;box-shadow:0 0 0 10px #fff;animation:wob 8s ease-in-out infinite}
+.blob img{width:100%;height:100%;object-fit:cover}
+@keyframes wob{50%{border-radius:58% 42% 45% 55%/45% 58% 42% 55%}}
+.big{font:800 clamp(70px,12vw,150px)/1 "Baloo 2";color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.12)}
+.kicker{font:700 16px "Baloo 2";color:var(--berry)}
+h1{font:800 clamp(40px,5.5vw,68px)/1 "Baloo 2";margin-top:6px}
+h2{font:800 clamp(30px,4vw,48px)/1.05 "Baloo 2";margin:6px 0 14px}
+.story{font-size:clamp(17px,1.6vw,20px);margin-top:14px}
+.story + .story{margin-top:10px}
+ul.bul{padding-left:20px;margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:700 15px Nunito;border:0;border-radius:99px;padding:8px 14px;background:#F1ECFF;color:var(--plum);cursor:pointer;transition:transform .15s}
+.chips button:hover{transform:scale(1.06)}.chips button[aria-pressed=true]{background:var(--plum);color:#fff}
+.say{margin-top:14px;background:#FFF6D6;border-radius:16px;padding:14px 16px;min-height:76px;font-weight:600}
+.ctrl{position:fixed;left:0;right:0;bottom:3vh;display:flex;justify-content:center;align-items:center;gap:16px;z-index:5}
+.ctrl button{font:800 18px "Baloo 2";border:0;border-radius:99px;padding:10px 22px;background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(43,35,64,.15);cursor:pointer}
+.ctrl button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(43,35,64,.15)}
+.dots{display:flex;gap:8px}.dots span{width:12px;height:12px;border-radius:50%;background:#fff;opacity:.6}.dots span.on{background:var(--plum);opacity:1}
+@media(max-width:760px){.page{grid-template-columns:1fr;grid-template-rows:38% 62%}.blob{width:46%}.big{font-size:64px}.page::after{display:none}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="sunball"></div><div class="cloud" style="top:12vh"></div><div class="cloud" style="top:24vh;animation-delay:-18s;transform:scale(.7)"></div><div class="hill h1"></div><div class="hill h2"></div></div>
+<div class="book" id="book" aria-live="polite">
+  <article class="page"><div class="art a1"><div class="blob"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"></div></div>
+    <div class="side"><p class="kicker">A story in five pages</p><h1>Shruthi and the curious classroom</h1>
+    <p class="story">Once upon a time, an Electronics &amp; Communication engineer from BVRIT Hyderabad discovered that her favourite thing to design was the moment a child figures something out.</p>
+    <p class="story">Today she's a Science &amp; Maths educator on the B.Ed at CHRIST University, Bangalore, and a UX/UI designer.</p></div></article>
+  <article class="page wait"><div class="art a2"><span class="big">1 yr</span></div>
+    <div class="side"><p class="kicker">Chapter one</p><h2>The preschool years</h2>
+    <p class="story">At Footprints Education in HSR Layout, she spent a year as a pre-primary teacher with the HighScope curriculum.</p>
+    <ul class="bul"><li>Wrote Individualised Education Plans for children with autism and ADHD</li><li>Built warm, consistent relationships with every child</li><li>Learned the big lesson: trust comes before learning. Always.</li></ul></div></article>
+  <article class="page wait"><div class="art a3"><span class="big">6–9</span></div>
+    <div class="side"><p class="kicker">Chapter two</p><h2>The big classroom</h2>
+    <p class="story">In her B.Ed internship she taught Science &amp; Maths to Grades 6–9 at St. Francis School (ICSE), Bengaluru.</p>
+    <ul class="bul"><li>Students acted out molecular behaviour in role-play</li><li>Concept-based tasks: build it, test it, figure it out</li><li>Visited five schools, from Christ Special School to an IBDP college</li></ul></div></article>
+  <article class="page wait"><div class="art a4"><span class="big">✦</span></div>
+    <div class="side"><p class="kicker">Chapter three</p><h2>Her secret powers</h2><p>Tap one to hear about it.</p>
+    <div class="chips" id="chips">
+      <button aria-pressed="false" data-d="I use theatre and storytelling to help children build confidence and make meaning through play.">Drama</button>
+      <button aria-pressed="false" data-d="I make abstract ideas tangible, so learners think instead of just recalling.">Science &amp; maths</button>
+      <button aria-pressed="false" data-d="Learning should move, build and explore.">Hands-on</button>
+      <button aria-pressed="false" data-d="I find each child's entry point and meet them there.">Differentiation</button>
+      <button aria-pressed="false" data-d="I design worksheets and materials with clarity and empathy, like the Thulam Foods work I did in Figma.">Design</button>
+      <button aria-pressed="false" data-d="Mixed-ability groups where everyone is included.">Groups</button>
+      <button aria-pressed="false" data-d="Children feel safe to take risks, make mistakes and grow.">Care</button>
+    </div><p class="say" id="say">…</p></div></article>
+  <article class="page wait"><div class="art a5"><span class="big">Hi!</span></div>
+    <div class="side"><p class="kicker">The end (and the beginning)</p><h2>“The most powerful thing you can give a child is the experience of figuring something out themselves.”</h2>
+    <p class="story">Want to work together? <a href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a><br><a href="tel:+917671963088">+91 76719 63088</a> · <a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p></div></article>
+</div>
+<nav class="ctrl" aria-label="Turn pages"><button id="prev">Back</button><div class="dots" id="dots"></div><button id="next">Turn the page</button></nav>
+<script>
+const pages=[...document.querySelectorAll('.page')],dots=document.getElementById('dots');let i=0;
+pages.forEach(()=>dots.appendChild(document.createElement('span')));
+function show(n){i=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,k)=>{p.classList.toggle('gone',k<i);p.classList.toggle('wait',k>i);p.style.zIndex=pages.length-k});
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));next.textContent=i===pages.length-1?'Start again':'Turn the page'}
+next.onclick=()=>show(i===pages.length-1?0:i+1);prev.onclick=()=>show(i-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+let sx=null;addEventListener('pointerdown',e=>sx=e.clientX);addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>60)show(i+(e.clientX<sx?1:-1));sx=null});
+show(0);
+document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#chips button').forEach(o=>o.setAttribute('aria-pressed',o===b));say.textContent=b.dataset.d}));
+</script>
+</body>
+</html>

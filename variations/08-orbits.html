@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 Orbits: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--space:#120E2B;--space2:#1D1747;--glow:#9B8CFF;--a:#FF9E6B;--b:#5EE6C8;--c:#FFD166;--d:#FF6FAE;--text:#EDEBFF;--muted:#A9A3D6}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(circle at 50% 45%,#2A2266,var(--space) 65%);color:var(--text);font:17px/1.6 Sora,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}a{color:var(--c)}
+#stars{position:fixed;inset:0;width:100%;height:100%}
+.title{position:fixed;left:clamp(16px,4vw,48px);top:clamp(16px,4vh,40px);z-index:3;max-width:420px}
+.title h1{font:800 clamp(30px,4vw,52px)/1.02 Sora;letter-spacing:-.03em}
+.title p{color:var(--muted);margin-top:10px;font-weight:300}
+.system{position:fixed;inset:0;display:grid;place-items:center}
+.sun{position:relative;width:min(22vmin,200px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px rgba(155,140,255,.35),0 0 80px 20px rgba(155,140,255,.35);z-index:2}
+.sun img{width:100%;height:100%;object-fit:cover}
+.ring{position:absolute;left:50%;top:50%;border:1px dashed rgba(169,163,214,.35);border-radius:50%;transform:translate(-50%,-50%)}
+.planet{position:absolute;left:50%;top:50%;z-index:3;border:0;border-radius:50%;cursor:pointer;color:#120E2B;font:700 13px Sora;display:grid;place-items:center;text-align:center;line-height:1.1;padding:6px;
+  background:radial-gradient(circle at 30% 30%,#fff8,transparent 40%),var(--p);box-shadow:0 0 30px -4px var(--p);transition:box-shadow .2s, filter .2s}
+.planet:hover,.planet:focus-visible{filter:brightness(1.1);box-shadow:0 0 50px 0 var(--p)}
+.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:14px;z-index:3;text-align:center}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:rgba(18,14,43,.92);backdrop-filter:blur(12px);border-left:1px solid #3A3275;z-index:10;
+  padding:40px 32px;overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.panel.open{transform:none}
+.panel .tag{display:inline-block;width:46px;height:46px;border-radius:50%;background:var(--p)}
+.panel h2{font:800 34px/1.1 Sora;margin:14px 0 12px}
+.panel h3{font:700 18px Sora;margin-top:20px;color:var(--p)}
+.panel ul{padding-left:18px;margin:6px 0}.panel p{color:#D8D4F5}
+.close{position:absolute;top:16px;right:16px;border:1px solid #3A3275;background:none;color:var(--text);border-radius:99px;padding:6px 14px;font:600 14px Sora;cursor:pointer}
+@media(max-width:700px){.title{max-width:80vw}.title p{display:none}.planet{font-size:10px}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="title"><h1>Shruthi Arogyaswamy</h1><p>Engineer turned Science &amp; Maths educator, and a UX/UI designer. Everything I do orbits one thing: children who are curious.</p></div>
+<div class="system" id="sys"><div class="sun"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"></div></div>
+<p class="hint">Drag to spin the system. Click a planet to explore.</p>
+<aside class="panel" id="panel" aria-live="polite"><button class="close" id="close">Close</button><div id="pc"></div></aside>
+<template id="t-educator"><span class="tag"></span><h2>Educator</h2>
+  <p>Science &amp; Maths educator on the B.Ed at CHRIST University, Bangalore (2-year, NCTE-accredited, IBEC pathway).</p>
+  <h3>B.Ed internship, Grades 6–9</h3><ul><li>St. Francis School (ICSE), Bengaluru</li><li>Role-play: students acted out molecular behaviour</li><li>Differentiated instruction in mixed-ability classes</li></ul>
+  <h3>Footprints Education, 1 year</h3><ul><li>Pre-primary teacher, HSR Layout</li><li>HighScope curriculum</li><li>IEPs for children with autism and ADHD</li></ul></template>
+<template id="t-engineer"><span class="tag"></span><h2>Engineer</h2>
+  <p>B.Tech in Electronics &amp; Communication Engineering, BVRIT Hyderabad College of Engineering for Women (JNTU), 2019–2023.</p>
+  <h3>What it gave me</h3><p>Systems thinking and first-principles problem-solving: the rigour I now bring to teaching science and maths.</p></template>
+<template id="t-designer"><span class="tag"></span><h2>Designer</h2>
+  <p>UX/UI designer. Website and product packaging for Thulam Foods Pvt. Ltd., in Figma, from wireframes to high-fidelity UI.</p>
+  <h3>In the classroom</h3><ul><li>Worksheets adapted for different learning levels</li><li>Materials that simplify complex concepts</li><li>Empathy and accessibility in lesson planning</li></ul></template>
+<template id="t-belief"><span class="tag"></span><h2>What I believe</h2>
+  <p style="font-size:20px">“The most powerful thing you can give a child is the experience of figuring something out themselves.”</p>
+  <h3>Four rules</h3><ul><li>Curiosity first</li><li>Learn by doing</li><li>Every child is different</li><li>Safety to try and fail</li></ul>
+  <h3>Strengths</h3><p>Drama &amp; role-play, science &amp; maths, hands-on learning, differentiated instruction, visual design, group facilitation, socio-emotional support, adaptability.</p></template>
+<template id="t-contact"><span class="tag"></span><h2>Say hello</h2>
+  <p style="font-size:20px"><a href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a></p><p><a href="tel:+917671963088">+91 76719 63088</a></p><p><a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></p></template>
+<script>
+const sys=document.getElementById('sys');
+const P=[{id:'educator',label:'Educator',c:'#FF9E6B',r:.2,s:84,sp:.18},{id:'engineer',label:'Engineer',c:'#5EE6C8',r:.29,s:84,sp:.12},{id:'designer',label:'Designer',c:'#FFD166',r:.38,s:84,sp:.09},{id:'belief',label:'What I believe',c:'#FF6FAE',r:.46,s:92,sp:.06},{id:'contact',label:'Contact',c:'#9B8CFF',r:.54,s:80,sp:.045}];
+let ang=P.map((_,i)=>i*1.3),spin=0,last=performance.now(),drag=null;
+P.forEach(p=>{const ring=document.createElement('div');ring.className='ring';sys.appendChild(ring);p.ring=ring;
+  const b=document.createElement('button');b.className='planet';b.textContent=p.label;b.style.setProperty('--p',p.c);b.style.width=b.style.height=(innerWidth<700?p.s*.75:p.s)+'px';sys.appendChild(b);p.el=b;
+  b.addEventListener('click',()=>open(p))});
+function place(){const m=Math.min(innerWidth,innerHeight);P.forEach((p,i)=>{const R=m*p.r;p.ring.style.width=p.ring.style.height=2*R+'px';
+  const a=ang[i]+spin;p.el.style.transform=`translate(${Math.cos(a)*R-p.s/2}px,${Math.sin(a)*R*.62-p.s/2}px)`;p.ring.style.height=2*R*.62+'px'})}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(now){const dt=(now-last)/1000;last=now;if(!drag&&!reduce)P.forEach((p,i)=>ang[i]+=p.sp*dt);place();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+addEventListener('pointerdown',e=>{if(e.target.closest('.planet,.panel'))return;drag=e.clientX});
+addEventListener('pointermove',e=>{if(drag===null)return;spin+=(e.clientX-drag)/200;drag=e.clientX});
+addEventListener('pointerup',()=>drag=null);
+const panel=document.getElementById('panel'),pc=document.getElementById('pc');
+function open(p){pc.innerHTML='';pc.appendChild(document.getElementById('t-'+p.id).content.cloneNode(true));panel.style.setProperty('--p',p.c);panel.classList.add('open');document.getElementById('close').focus()}
+document.getElementById('close').onclick=()=>panel.classList.remove('open');addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remove('open')});
+// starfield
+const c=document.getElementById('stars'),x=c.getContext('2d');let st=[];
+function sz(){c.width=innerWidth;c.height=innerHeight;st=Array.from({length:220},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4,t:Math.random()*6}))}
+sz();addEventListener('resize',sz);
+(function tw(){x.clearRect(0,0,c.width,c.height);st.forEach(s=>{s.t+=.02;x.globalAlpha=.4+.6*Math.abs(Math.sin(s.t));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});if(!reduce)requestAnimationFrame(tw)})();
+</script>
+</body>
+</html>

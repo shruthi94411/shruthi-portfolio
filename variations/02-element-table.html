@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 Element table: Shruthi Arogyaswamy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBFD;--ink:#16121F;--muted:#5D5870;--edu:#6C4DF6;--exp:#00A67E;--str:#FF7A1A;--tool:#E0367A;--me:#16121F;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",sans-serif}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)}
+.top b{font:800 20px "Bricolage Grotesque"}.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav button{border:0;border-radius:99px;padding:6px 14px;font:600 14px "Instrument Sans";cursor:pointer;background:#ECEAF3;color:var(--ink)}
+.top nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{padding:24px clamp(16px,4vw,48px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+h1{font:800 clamp(44px,7vw,104px)/.92 "Bricolage Grotesque";letter-spacing:-.04em}
+.sub{margin-top:18px;font-size:20px;color:var(--muted);max-width:40ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:14px;font-weight:600}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.table{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:0 clamp(16px,4vw,48px) 56px}
+.t{position:relative;aspect-ratio:1;border:0;border-radius:var(--r);padding:10px;text-align:left;cursor:pointer;color:var(--ink);
+  background:color-mix(in srgb,var(--c) 14%,#fff);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 40%,#fff);
+  display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,box-shadow .18s,opacity .3s,background .18s;font-family:inherit}
+.t:hover{transform:translateY(-4px) scale(1.03);box-shadow:inset 0 0 0 2px var(--c),0 12px 24px -12px var(--c)}
+.t.on{background:var(--c);color:#fff}
+.t .n{font-size:11px;font-weight:700;opacity:.7}.t .s{font:800 clamp(20px,3vw,40px)/1 "Bricolage Grotesque"}.t .l{font-size:clamp(9px,1vw,12px);font-weight:600;line-height:1.2}
+.t.dim{opacity:.18}
+.edu{--c:var(--edu)}.exp{--c:var(--exp)}.str{--c:var(--str)}.tool{--c:var(--tool)}
+.me{--c:var(--ink);grid-column:span 2;grid-row:span 2;aspect-ratio:auto;padding:0;overflow:hidden;background:#000}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+.gap{grid-column:span 1}
+.card{position:sticky;top:20px;border-radius:22px;background:var(--ink);color:#fff;padding:28px;min-height:360px;box-shadow:inset 0 8px 0 var(--c,var(--edu))}
+.card .big{font:800 96px/1 "Bricolage Grotesque";color:var(--c,var(--edu))}.card h3{font:700 24px/1.2 "Bricolage Grotesque";margin-top:10px}
+.card .fam{opacity:.65;font-size:14px;margin-top:4px}.card p.d{margin-top:16px;color:#DAD6E8}
+.card ul{margin:12px 0 0;padding-left:18px;color:#DAD6E8}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px clamp(16px,4vw,48px);background:#fff;border-top:1px solid #E6E3EF}
+.below h2{font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.03em;margin-bottom:16px}
+.quote{font:600 28px/1.25 "Bricolage Grotesque";letter-spacing:-.01em}
+.contact{padding:40px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;background:var(--ink);color:#fff}
+.contact a.mail{font:800 clamp(22px,4vw,44px) "Bricolage Grotesque";text-decoration-color:var(--str)}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.card{position:static;min-height:0}.table{grid-template-columns:repeat(5,1fr)}.gap{display:none}.below{grid-template-columns:1fr}}
+@media(max-width:560px){.table{grid-template-columns:repeat(4,1fr);gap:6px}.t .l{display:none}.t .n{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><b>Shruthi A.</b>
+  <nav aria-label="Filter by family">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="edu">Education</button>
+    <button aria-pressed="false" data-f="exp">Experience</button><button aria-pressed="false" data-f="str">Strengths</button><button aria-pressed="false" data-f="tool">Methods</button>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <h1>The elements of Shruthi Arogyaswamy</h1>
+    <p class="sub">Electronics engineer turned Science &amp; Maths educator, and a UX/UI designer. Every tile is one part of how I teach. Choose one.</p>
+    <div class="legend"><span style="--c:var(--edu)">Education</span><span style="--c:var(--exp)">Experience</span><span style="--c:var(--str)">Strengths</span><span style="--c:var(--tool)">Methods</span></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"><div class="big" id="cs">Sm</div><h3 id="cn">Science &amp; maths education</h3><p class="fam" id="cf">Strength</p><p class="d" id="cd">Trained to make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall.</p></aside>
+</section>
+<div class="table" id="table">
+  <div class="t me"><img src="avatar.jpeg" alt="Shruthi Arogyaswamy"></div>
+  <button class="t edu" data-d="Electronics &amp; Communication Engineering at BVRIT Hyderabad College of Engineering for Women, JNTU-affiliated, 2019–2023. Signals, systems and first-principles problem-solving."><span class="n">2019</span><span class="s">Bt</span><span class="l">B.Tech, ECE</span></button>
+  <button class="t edu" data-d="Bachelor of Education at CHRIST (Deemed to be University), Bangalore. 2-year NCTE-accredited programme in Physical Science and Mathematics, with the IB Educator Certificate (IBEC) pathway."><span class="n">Now</span><span class="s">Be</span><span class="l">B.Ed, CHRIST</span></button>
+  <button class="t edu" data-d="IB Educator Certificate pathway within the B.Ed, plus exposure to inquiry-based learning at Christ Junior College (IBDP)."><span class="n">IB</span><span class="s">Ib</span><span class="l">IBEC pathway</span></button>
+  <span class="gap"></span>
+  <button class="t exp" data-d="Pre-primary teacher for 1 year at Footprints Education, HSR Layout, Bangalore: one of India's largest preschool chains (219 centres across 29 cities). HighScope curriculum, IEPs for children with autism and ADHD."><span class="n">1 yr</span><span class="s">Fp</span><span class="l">Footprints</span></button>
+  <button class="t exp" data-d="B.Ed teaching internship: Science and Maths for Grades 6–9 at St. Francis School (ICSE), Bengaluru, using activity-based and ICT-integrated methods."><span class="n">6–9</span><span class="s">Sf</span><span class="l">Internship</span></button>
+  <button class="t exp" data-d="Designed the website and product packaging for Thulam Foods Pvt. Ltd. in Figma, from wireframes to high-fidelity UI."><span class="n">UX</span><span class="s">Tf</span><span class="l">Thulam Foods</span></button>
+  <button class="t exp" data-d="School immersion across five settings: Christ Special School, Bosco Yuvakendra &amp; Bosco Mane, Karnataka Public School, Christ Junior College (IBDP), St. Antony's High School."><span class="n">5</span><span class="s">Si</span><span class="l">Immersion</span></button>
+  <button class="t str" data-d="I use theatre and storytelling as teaching tools, helping children step outside themselves, build confidence and make meaning through play."><span class="n">S1</span><span class="s">Dr</span><span class="l">Drama &amp; role-play</span></button>
+  <button class="t str on" id="first" data-d="Trained to make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall."><span class="n">S2</span><span class="s">Sm</span><span class="l">Science &amp; maths education</span></button>
+  <button class="t str" data-d="Learning should move, build and explore. I love activities that get children out of their seats and into the problem."><span class="n">S3</span><span class="s">Ha</span><span class="l">Hands-on learning</span></button>
+  <button class="t str" data-d="I don't teach to the average. I look for each child's entry point and meet them there."><span class="n">S4</span><span class="s">Di</span><span class="l">Differentiated instruction</span></button>
+  <button class="t str" data-d="My UX/UI background means I design learning experiences with clarity, empathy and intention."><span class="n">S5</span><span class="s">Vd</span><span class="l">Visual design</span></button>
+  <button class="t str" data-d="Experienced with mixed-ability groups across ages, keeping everyone engaged, included and contributing."><span class="n">S6</span><span class="s">Gf</span><span class="l">Group facilitation</span></button>
+  <button class="t str" data-d="Patient, warm and attuned. I create environments where children feel safe enough to take risks, make mistakes and grow."><span class="n">S7</span><span class="s">Se</span><span class="l">Socio-emotional support</span></button>
+  <button class="t str" data-d="Responsible and energetic. I thrive in dynamic, unpredictable environments and commit fully to whatever role I take on."><span class="n">S8</span><span class="s">Ad</span><span class="l">Adaptability</span></button>
+  <button class="t tool" data-d="HighScope: a research-backed, active-learning curriculum I used daily at Footprints."><span class="n">M</span><span class="s">Hs</span><span class="l">HighScope</span></button>
+  <button class="t tool" data-d="Individualised Education Plans with differentiated strategies for students with autism and ADHD."><span class="n">M</span><span class="s">Ie</span><span class="l">IEPs</span></button>
+  <button class="t tool" data-d="Activity-based and ICT-integrated lessons that replace passive listening with active discovery."><span class="n">M</span><span class="s">Ic</span><span class="l">ICT integration</span></button>
+  <button class="t tool" data-d="Figma, from wireframing through to high-fidelity UI."><span class="n">M</span><span class="s">Fg</span><span class="l">Figma</span></button>
+</div>
+<section class="below">
+  <div><h2>What I believe</h2><p class="quote">“The most powerful thing you can give a child is the experience of figuring something out themselves.”</p></div>
+  <div><h2>Four rules I hold to</h2><p><b>Curiosity first.</b> Every good lesson starts with a question that makes children lean in.<br><b>Learn by doing.</b> Children remember what they experienced, not what they were told.<br><b>Every child is different.</b> Differentiation is respect for who each child actually is.<br><b>Safety to try and fail.</b> Trust comes before learning. Always.</p></div>
+</section>
+<footer class="contact"><a class="mail" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a><a href="tel:+917671963088">+91 76719 63088</a><a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/">LinkedIn</a></footer>
+<script>
+const fam={edu:'Education',exp:'Experience',str:'Strength',tool:'Method'};
+const card=document.getElementById('card');
+document.querySelectorAll('.t[data-d]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.t').forEach(x=>x.classList.toggle('on',x===b));
+  const f=[...b.classList].find(c=>fam[c]);card.style.setProperty('--c',getComputedStyle(b).getPropertyValue('--c'));
+  cs.textContent=b.querySelector('.s').textContent;cn.textContent=b.querySelector('.l').textContent;cf.textContent=fam[f];cd.innerHTML=b.dataset.d;
+  card.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+}));
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.t[data-d]').forEach(t=>t.classList.toggle('dim',b.dataset.f!=='all'&&!t.classList.contains(b.dataset.f)));
+}));
+</script>
+</body>
+</html>

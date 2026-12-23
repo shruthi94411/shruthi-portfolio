@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Ripple tank: Shruthi Arogyaswamy</title>
+  <meta name="description" content="Electronics engineer turned science and mathematics educator, B.Ed student at CHRIST University, and UX/UI designer, based in Bangalore." />
+  <meta name="theme-color" content="#0B2A3D" />
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,300..800;1,300..800&family=Unbounded:wght@600..900&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   Shruthi Arogyaswamy, portfolio: "Ripple tank"
+   Tokens and rationale: DESIGN.md §2 and §5.
+   ========================================================================== */
+
+:root {
+  /* colour */
+  --deep:  #0B2A3D;
+  --deep-2: #0F3850;
+  --pool:  #2FB8C0;
+  --sun:   #FFC94A;
+  --coral: #F2647A;
+  --paper: #F3F7F6;
+  --mist:  #E3EEEC;
+  --line:  #C9DCDA;
+  --ink:   #0E1C25;
+  --muted: #4D5F69;
+  --link:  #0B6F86;
+  --on-deep: #F3F7F6;
+  --on-deep-2: #B9D6DA;
+
+  /* family colours for the periodic table */
+  --teach: var(--pool);
+  --design: var(--sun);
+  --people: var(--coral);
+
+  /* type */
+  --display: "Unbounded", "Atkinson Hyperlegible Next", sans-serif;
+  --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+
+  /* layout */
+  --wrap: 76rem;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --radius: 20px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 160ms;
+  --slow: 320ms;
+}
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+img { max-width: 100%; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.hero :focus-visible, .deep :focus-visible, .bar:not(.solid) :focus-visible, .detail :focus-visible { outline-color: var(--sun); }
+
+::selection { background: var(--sun); color: var(--ink); }
+
+.skip {
+  position: absolute; left: 1rem; top: -5rem; z-index: 50;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  background: var(--sun); color: var(--ink); font-weight: 700;
+}
+.skip:focus { top: 1rem; }
+
+.no-js .js-only { display: none !important; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+
+.section { padding-block: clamp(4.5rem, 10vw, 8rem); }
+.light { background: var(--paper); }
+.tint  { background: var(--mist); }
+.deep  { background: var(--deep); color: var(--on-deep); }
+
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.125rem, 5.2vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: 1rem 3rem; margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.section-note { color: var(--muted); font-size: 1rem; }
+
+/* ---------- buttons and chips ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.625rem 1.5rem;
+  border: 2px solid transparent; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: var(--on-deep); }
+.btn-line { border-color: var(--on-deep-2); color: var(--on-deep); }
+.btn-line:hover { border-color: var(--sun); color: var(--sun); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--link); }
+.btn-line-ink { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-line-ink:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- top bar ---------- */
+
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem;
+  padding: 0.875rem var(--pad);
+  color: var(--on-deep);
+  transition: background-color var(--slow) var(--ease), color var(--slow) var(--ease), box-shadow var(--slow) var(--ease);
+}
+.bar.solid {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.brand {
+  font-family: var(--display); font-weight: 800; font-size: 1.0625rem;
+  color: inherit; text-decoration: none; letter-spacing: -0.01em;
+}
+
+.nav { display: flex; gap: 1.5rem; margin-right: auto; }
+.nav a { color: inherit; text-decoration: none; font-size: 0.9375rem; opacity: 0.8; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+.nav a:hover { opacity: 1; }
+.nav a[aria-current="true"] { opacity: 1; border-bottom-color: currentColor; }
+
+.lens { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; }
+.lens-label { font-size: 0.875rem; opacity: 0.8; margin-right: 0.25rem; }
+.chip {
+  padding: 0.3rem 0.85rem; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, currentColor 40%, transparent);
+  background: transparent; font-size: 0.875rem; font-weight: 700; cursor: pointer;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.chip:hover { border-color: currentColor; }
+.chip[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+
+/* ---------- hero: the ripple tank ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid; align-items: center;
+  background: var(--deep);
+  color: var(--on-deep);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.tank {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+.hero-inner {
+  width: 100%; max-width: var(--wrap); margin-inline: auto;
+  padding: 8rem var(--pad) 6rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 3rem;
+  pointer-events: none;           /* let the water take the pointer… */
+}
+.hero-inner a, .hero-inner button { pointer-events: auto; } /* …except controls */
+
+.name {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2rem, 5.1vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 30px rgb(5 20 30 / 0.45);
+}
+.name span { display: block; }
+
+.summary {
+  max-width: 38ch; margin-top: 2rem;
+  font-size: clamp(1.1875rem, 1.9vw, 1.4375rem); line-height: 1.5;
+  color: var(--on-deep-2);
+  min-height: 4.5lh;
+}
+.summary p { animation: rise var(--slow) var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.portrait {
+  width: clamp(13rem, 22vw, 19rem);
+  aspect-ratio: 2 / 3;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--deep), 0 0 0 8px var(--pool);
+}
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+.tank-hint {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 2rem);
+  padding: 0.4rem 1rem; border-radius: 999px;
+  background: rgb(5 20 30 / 0.5);
+  color: var(--on-deep-2); font-size: 0.875rem; text-align: center;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease);
+}
+.hero.touched .tank-hint { opacity: 0; }
+
+/* ---------- lens highlighting ---------- */
+
+[data-lens] { transition: opacity var(--slow) var(--ease), filter var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
+body:not([data-lens="all"]) [data-lens]:not(.lens-match) { opacity: 0.3; filter: saturate(0.3); }
+
+/* ---------- about ---------- */
+
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.about h2 { grid-column: 1; }
+.about-body { grid-column: 2; max-width: 62ch; }
+.about-body p + p { margin-top: 1.25rem; }
+.lead { font-size: 1.3125rem; line-height: 1.55; }
+
+.path { grid-column: 1 / -1; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.path-h { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin-bottom: 1.5rem; }
+.path-list {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem;
+  counter-reset: none;
+}
+/* the line the path travels along */
+.path-list::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0.6rem; height: 3px;
+  background: linear-gradient(90deg, var(--pool), var(--sun) 60%, var(--coral));
+  border-radius: 3px;
+}
+.path-list li { position: relative; padding-top: 2.25rem; display: grid; gap: 0.375rem; align-content: start; }
+.path-list li::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--paper); border: 4px solid var(--ink);
+}
+.path-list li:last-child::before { background: var(--sun); }
+.path-when { font-family: var(--display); font-weight: 700; font-size: 0.875rem; color: var(--link); }
+.path-list strong { font-size: 1.125rem; line-height: 1.35; }
+.path-list span:last-child { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+
+/* ---------- experience ---------- */
+
+.timeline { position: relative; display: grid; gap: 1rem; padding-left: 2.5rem; }
+.timeline::before {
+  content: ""; position: absolute; left: 0.6rem; top: 1.5rem; bottom: 1.5rem; width: 3px;
+  background: var(--line); border-radius: 3px;
+}
+
+.job {
+  position: relative;
+  background: var(--paper);
+  border-radius: var(--radius);
+  transition: background-color var(--fast) var(--ease), opacity var(--slow) var(--ease), filter var(--slow) var(--ease);
+}
+.job::before {
+  content: ""; position: absolute; left: -2.35rem; top: 1.85rem;
+  width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: var(--mist); border: 4px solid var(--link);
+  transition: background-color var(--fast) var(--ease);
+}
+.job[open]::before { background: var(--sun); border-color: var(--ink); }
+
+.job summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+  cursor: pointer; list-style: none;
+  border-radius: var(--radius);
+}
+.job summary::-webkit-details-marker { display: none; }
+.job summary:hover .job-title { color: var(--link); }
+.job-where { grid-column: 1; color: var(--muted); font-size: 0.9375rem; }
+.job-title { grid-column: 1; font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.2; margin-block: 0.25rem; transition: color var(--fast) var(--ease); }
+.job-role { grid-column: 1; font-size: 1rem; }
+.job-toggle {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center;
+  position: relative; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--ink);
+  transition: transform var(--slow) var(--ease), background-color var(--fast) var(--ease);
+}
+.job-toggle::before, .job-toggle::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 1rem; height: 2.5px; border-radius: 2px; background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+.job-toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform var(--slow) var(--ease); }
+.job[open] .job-toggle { background: var(--link); transform: rotate(180deg); }
+.job[open] .job-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+.job-body { padding: 0 clamp(1.25rem, 3vw, 2.25rem) 2rem; max-width: 52rem; }
+.job-body > * + * { margin-top: 1.25rem; }
+.job-body ul:not(.chips) li { position: relative; padding-left: 1.5rem; }
+.job-body ul:not(.chips) li + li { margin-top: 0.5rem; }
+.job-body ul:not(.chips) li::before {
+  content: ""; position: absolute; left: 0.15rem; top: 0.62em;
+  width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pool);
+}
+.job-body h4 { font-size: 1.0625rem; font-weight: 800; }
+.visits div { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 0 1.5rem; padding-block: 0.375rem; border-top: 1px solid var(--line); }
+.visits dt { font-weight: 700; }
+.visits dd { color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--mist); font-size: 0.875rem; color: var(--muted); }
+
+/* smooth open/close where supported */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .job::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size var(--slow) var(--ease), content-visibility var(--slow) allow-discrete;
+  }
+  .job[open]::details-content { block-size: auto; }
+}
+
+/* ---------- strengths: periodic table ---------- */
+
+.families { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.family {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 1rem 0.4rem 0.6rem; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  font-size: 0.9375rem; font-weight: 700; cursor: pointer;
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.family::before { content: ""; width: 0.9rem; height: 0.9rem; border-radius: 4px; background: var(--fam); }
+.family:hover { border-color: var(--ink); }
+.family[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.f-teach  { --fam: var(--teach); }
+.f-design { --fam: var(--design); }
+.f-people { --fam: var(--people); }
+
+.table-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+
+.elements { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+
+.el { transition: opacity var(--slow) var(--ease), filter var(--slow) var(--ease); }
+.el button {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  width: 100%; aspect-ratio: 1;
+  padding: 0.875rem; border: 0; border-radius: 14px;
+  background: color-mix(in srgb, var(--fam) 22%, var(--paper));
+  box-shadow: inset 0 6px 0 var(--fam);
+  text-align: left; cursor: pointer;
+  transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.el button:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--fam) 38%, var(--paper)); }
+.el.selected button { background: var(--fam); transform: translateY(-4px); box-shadow: inset 0 6px 0 var(--ink), 0 10px 0 -4px var(--ink); }
+.sym { font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1; margin-top: 0.4rem; }
+.el-name { font-size: clamp(0.75rem, 1.15vw, 0.9375rem); font-weight: 700; line-height: 1.25; }
+.el-desc { display: none; }
+.el.filtered-out { opacity: 0.2; filter: saturate(0); }
+
+.detail {
+  position: sticky; top: 6rem;
+  min-height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--deep); color: var(--on-deep);
+  box-shadow: inset 0 8px 0 var(--fam, var(--teach));
+}
+.detail-sym { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(4rem, 8vw, 6.5rem); line-height: 1; color: var(--fam, var(--teach)); }
+.detail-name { margin-top: 1rem; font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+.detail-family { margin-top: 0.25rem; color: var(--on-deep-2); font-size: 0.9375rem; }
+.detail-desc { margin-top: 1.25rem; font-size: 1.1875rem; }
+.detail.swap > * { animation: rise var(--slow) var(--ease); }
+
+/* without JavaScript the table becomes a readable list */
+.no-js .table-wrap { grid-template-columns: 1fr; }
+.no-js .elements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.no-js .el button { aspect-ratio: auto; }
+.no-js .el-desc { display: block; margin-top: 0.5rem; font-size: 1rem; }
+
+/* ---------- approach ---------- */
+
+.approach { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.approach h2 { color: var(--on-deep); }
+.letter { max-width: 40rem; color: var(--on-deep-2); font-size: 1.1875rem; }
+.letter p + p { margin-top: 1.25rem; }
+.letter-open, .letter-close { color: var(--on-deep); font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.45; }
+.signature { font-family: var(--display); font-weight: 800; font-size: 1.75rem; color: var(--sun); margin-top: 1.5rem !important; }
+
+.principles {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.principles li { padding-top: 1.25rem; border-top: 3px solid var(--pool); }
+.principles li:nth-child(2) { border-color: var(--sun); }
+.principles li:nth-child(3) { border-color: var(--coral); }
+.principles li:nth-child(4) { border-color: var(--on-deep-2); }
+.principles h3 { font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.3; color: var(--on-deep); }
+.principles p { margin-top: 0.75rem; color: var(--on-deep-2); font-size: 1rem; }
+
+/* ---------- contact ---------- */
+
+.contact-lead { margin-top: 1.5rem; max-width: 40ch; font-size: 1.3125rem; color: var(--muted); }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block: 2.5rem; }
+.email {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(1.25rem, 4.4vw, 3.25rem); letter-spacing: -0.02em; line-height: 1.15;
+  color: var(--ink); text-decoration-color: var(--sun); text-decoration-thickness: 0.12em; text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.email:hover { color: var(--link); text-decoration-thickness: 0.12em; }
+.copied { font-weight: 700; color: var(--link); }
+.contact-list { display: grid; gap: 0.5rem; margin-bottom: 2rem; }
+.contact-list div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+.contact-list dt { color: var(--muted); }
+.print-only { display: none !important; }
+
+/* ---------- footer ---------- */
+
+.footer { background: var(--deep); color: var(--on-deep-2); padding: 2rem var(--pad); font-size: 0.9375rem; text-align: center; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .bar { justify-content: space-between; }
+}
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; padding-top: 7.5rem; gap: 2rem; }
+  .portrait { grid-row: 1; width: 9rem; }
+  .about, .approach { grid-template-columns: 1fr; }
+  .about h2, .about-body { grid-column: 1; }
+  .path-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .path-list::before { display: none; }
+  .table-wrap { grid-template-columns: 1fr; }
+  .detail { position: static; order: -1; }
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 1.0625rem; }
+  .lens-label { display: none; }
+  .bar { gap: 0.5rem 1rem; }
+  .chip { padding: 0.25rem 0.65rem; font-size: 0.8125rem; }
+  .hero-inner { padding-top: 8rem; padding-bottom: 5rem; }
+  .path-list, .principles { grid-template-columns: 1fr; }
+  .elements { gap: 0.5rem; }
+  .el button { padding: 0.5rem; border-radius: 10px; }
+  .el-name { display: none; }
+  .timeline { padding-left: 1.75rem; }
+  .timeline::before { left: 0.35rem; }
+  .job::before { left: -1.75rem; width: 1rem; height: 1rem; border-width: 3px; }
+  .job-toggle { width: 2.25rem; height: 2.25rem; }
+  .visits div, .contact-list div { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+
+/* ---------- print / Download as PDF ---------- */
+
+@media print {
+  @page { size: A4; margin: 15mm 14mm; }
+  html { font-size: 11.5px; }
+  body, .light, .tint, .deep, .hero, .footer { background: #fff !important; color: #000 !important; }
+  .bar, .skip, .tank, .tank-hint, .hero-actions, .families, .detail, .job-toggle, [data-print], [data-copy], .section-note { display: none !important; }
+  .print-only { display: grid !important; }
+
+  .hero { min-height: 0; }
+  .hero-inner { padding: 0 0 2rem; grid-template-columns: 1fr auto; }
+  .name { text-shadow: none; font-size: 4.5rem; }
+  .summary, .letter, .letter-open, .letter-close, .principles p, .detail-family, .footer { color: #000 !important; }
+  .summary { min-height: 0; }
+  .summary p[hidden] { display: none; }
+  .portrait { width: 9rem; box-shadow: none; }
+  .section { padding-block: 1.5rem; }
+  .approach h2, .principles h3 { color: #000; }
+  body:not([data-lens="all"]) [data-lens]:not(.lens-match) { opacity: 1; filter: none; }
+
+  .table-wrap { grid-template-columns: 1fr; }
+  .elements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .el button { aspect-ratio: auto; box-shadow: inset 4px 0 0 var(--fam); background: #fff; transform: none !important; }
+  .el-name { display: block; font-size: 1rem; }
+  .el-desc { display: block; margin-top: 0.25rem; font-size: 0.95rem; }
+  .el.filtered-out { opacity: 1; filter: none; }
+
+  .job { background: #fff; break-inside: auto; }
+  .job::details-content { block-size: auto !important; content-visibility: visible !important; }
+  h2, h3, .job summary { break-after: avoid; }
+  .path-list li, .principles li, .el, .visits div { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .email, .contact-list a { text-decoration: underline; }
+}
+
+</style>
+</head>
+<body data-lens="all">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" id="bar">
+    <a class="brand" href="#top">Shruthi A.</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#strengths">Strengths</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lens" role="group" aria-label="View this page as">
+      <span class="lens-label" id="lens-label">View as</span>
+      <button type="button" class="chip" data-set-lens="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-set-lens="educator" aria-pressed="false">Educator</button>
+      <button type="button" class="chip" data-set-lens="engineer" aria-pressed="false">Engineer</button>
+      <button type="button" class="chip" data-set-lens="designer" aria-pressed="false">Designer</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO: a live ripple tank -->
+    <section class="hero" id="top" aria-labelledby="name">
+      <canvas class="tank" id="tank" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 id="name" class="name"><span>Shruthi</span> <span>Arogyaswamy</span></h1>
+          <div class="summary" aria-live="polite">
+            <p data-summary="all">Electronics engineer turned science and maths educator, and a UX/UI designer, building curiosity-driven learning for children in Bangalore.</p>
+            <p data-summary="educator" hidden>Pre-service Science and Maths educator on the B.Ed at CHRIST University. A year teaching preschoolers at Footprints Education, and Grades 6–9 in my teaching internship.</p>
+            <p data-summary="engineer" hidden>B.Tech in Electronics &amp; Communication Engineering from BVRIT Hyderabad (2019–2023): signals, systems and first-principles problem-solving, now brought into the classroom.</p>
+            <p data-summary="designer" hidden>UX/UI designer: the website and packaging for Thulam Foods in Figma, plus worksheets and classroom materials designed for different learning levels.</p>
+          </div>
+          <p class="hero-actions">
+            <a class="btn btn-sun" href="#approach">Read my teaching philosophy</a>
+            <a class="btn btn-line" href="#contact">Get in touch</a>
+          </p>
+        </div>
+        <figure class="portrait">
+          <img src="avatar.jpeg" width="878" height="1317" alt="Shruthi Arogyaswamy, smiling, outdoors among trees" />
+        </figure>
+      </div>
+      <p class="tank-hint js-only" aria-hidden="true">Move or tap on the water. Where two waves meet, watch them interfere.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section light" id="about" aria-labelledby="about-h">
+      <div class="wrap about">
+        <h2 id="about-h">About me</h2>
+        <div class="about-body">
+          <p class="lead" data-lens="engineer educator">
+            I'm Shruthi Arogyaswamy. I trained as an Electronics &amp; Communication engineer at
+            BVRIT Hyderabad College of Engineering for Women (JNTU-affiliated, 2019–2023): a foundation
+            in systems thinking and first-principles problem-solving that I now bring into the classroom.
+            Today I'm an aspiring Physical Science and Mathematics educator, pursuing my Bachelor of
+            Education at CHRIST (Deemed to be University), Bangalore, to change the way students
+            experience learning by making complex ideas accessible, exciting and personal.
+          </p>
+          <p data-lens="educator">
+            My path into education was shaped by a real love for children. After a year as a
+            Pre-Primary Teacher at Footprints Education, I saw firsthand how the right environment
+            (safe, playful and full of possibility) changes everything for a child.
+            That conviction drives everything I do.
+          </p>
+          <p data-lens="designer">
+            I'm also a UX/UI designer, which means I think visually, work with empathy, and approach
+            every learning experience as something to be thoughtfully designed, not just delivered.
+            I believe every child learns differently, and I enjoy the creative challenge of adapting to that.
+          </p>
+        </div>
+
+        <div class="path" aria-labelledby="path-h">
+          <h3 id="path-h" class="path-h">The path so far</h3>
+          <ol class="path-list">
+            <li data-lens="engineer">
+              <span class="path-when">2019–2023</span>
+              <strong>B.Tech, Electronics &amp; Communication Engineering</strong>
+              <span>BVRIT Hyderabad College of Engineering for Women, JNTU-affiliated. Signals, systems and applied problem-solving: the rigour I now bring to teaching science and maths.</span>
+            </li>
+            <li data-lens="educator">
+              <span class="path-when">1 year</span>
+              <strong>Pre-primary teacher, Footprints Education</strong>
+              <span>HSR Layout, Bangalore. Classroom management, child care and active learning.</span>
+            </li>
+            <li data-lens="educator">
+              <span class="path-when">Now</span>
+              <strong>Bachelor of Education, CHRIST University</strong>
+              <span>A 2-year NCTE-accredited programme in Physical Science and Mathematics: pedagogy, inclusive education, educational research, the IB Educator Certificate (IBEC) pathway, and school internships.</span>
+            </li>
+            <li data-lens="designer">
+              <span class="path-when">Ongoing</span>
+              <strong>UX/UI design</strong>
+              <span>Visual thinking and design empathy, brought directly into how I plan, design and deliver learning.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section tint" id="experience" aria-labelledby="exp-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="exp-h">Experience</h2>
+          <p class="section-note js-only">Open an entry to read the details.</p>
+        </div>
+
+        <div class="timeline">
+          <details class="job" data-lens="educator" open>
+            <summary>
+              <span class="job-where">CHRIST University, Bengaluru</span>
+              <span class="job-title">B.Ed teaching internship, phase 1</span>
+              <span class="job-role">Pre-service educator, Science &amp; Mathematics, Grades 6–9</span>
+              <span class="job-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <p>
+                Taught Science and Mathematics to Grades 6–9 at St. Francis School (ICSE), Bengaluru,
+                bridging theory and classroom practice through activity-based and ICT-integrated methods
+                that replace passive listening with active discovery.
+              </p>
+              <ul>
+                <li>Designed concept-based tasks that turned textbook theory into hands-on discovery: students building, testing and figuring things out for themselves.</li>
+                <li>Used role-play and drama to bring Science and Maths to life: students acting out molecular behaviour, simulating mathematical patterns, and embodying real-world scenarios.</li>
+                <li>Created real-life problem-solving scenarios that made abstract concepts feel urgent, relevant and exciting.</li>
+                <li>Applied differentiated instruction across mixed-ability classrooms, meeting each student where they were, not where the syllabus expected them to be.</li>
+                <li>Managed high-energy, interactive learning environments with clarity, calm and confidence.</li>
+              </ul>
+              <h4>School immersion programme: five different settings</h4>
+              <dl class="visits">
+                <div><dt>Christ Special School</dt><dd>individualised support for children with special needs</dd></div>
+                <div><dt>Bosco Yuvakendra &amp; Bosco Mane</dt><dd>welfare programmes for at-risk youth</dd></div>
+                <div><dt>Karnataka Public School</dt><dd>how a government school runs, including the mid-day meal</dd></div>
+                <div><dt>Christ Junior College (IBDP)</dt><dd>inquiry-based, higher-order learning</dd></div>
+                <div><dt>St. Antony's High School</dt><dd>holistic student support and welfare systems</dd></div>
+              </dl>
+              <ul class="chips" aria-label="Focus areas">
+                <li>Differentiated instruction</li><li>Activity-based learning</li><li>Role-play and drama</li>
+                <li>Inclusive education</li><li>ICT integration</li><li>IB exposure</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="job" data-lens="educator">
+            <summary>
+              <span class="job-where">HSR Layout, Bangalore</span>
+              <span class="job-title">Footprints Education</span>
+              <span class="job-role">Pre-primary teacher, 1 year</span>
+              <span class="job-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <p>
+                Cared for toddlers and preschoolers at one of India's largest preschool and daycare chains
+                (219 centres across 29 cities). It gave me a foundational understanding of children: how they
+                trust, how they explore, and how much the adults around them matter.
+              </p>
+              <ul>
+                <li>Facilitated structured play and learning activities using the HighScope curriculum, a research-backed, active-learning model.</li>
+                <li>Built lasting relationships with children through patience, warmth and consistency.</li>
+                <li>Managed group dynamics in structured and free-play settings, keeping every child engaged, included and emotionally safe.</li>
+                <li>Kept a stimulating environment where children felt free to explore and express themselves.</li>
+                <li>Supported parent communication and contributed to tracking each child's learning progress.</li>
+                <li>Developed and implemented Individualised Education Plans (IEPs) with differentiated strategies for students with autism and ADHD, so every child was actively engaged and included.</li>
+                <li>Saw clear improvements in students' participation, focus and confidence through consistent, tailored support.</li>
+              </ul>
+              <ul class="chips" aria-label="Focus areas">
+                <li>HighScope curriculum</li><li>Activity-based learning</li><li>Student agency</li><li>Classroom management</li>
+                <li>Socio-emotional learning</li><li>Child safety and care</li><li>IEPs</li><li>Inclusive classrooms</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="job" data-lens="designer">
+            <summary>
+              <span class="job-where">Thulam Foods and the classroom</span>
+              <span class="job-title">UX/UI design</span>
+              <span class="job-role">Designer and visual thinker, ongoing</span>
+              <span class="job-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <p>
+                I began in UX/UI with a foundation in user-centred design, creating intuitive, engaging digital
+                experiences. At Thulam Foods Pvt. Ltd. I designed the website and product packaging, translating
+                the brand identity into a cohesive visual experience in Figma, from wireframes to high-fidelity UI.
+              </p>
+              <p>
+                Over time I started bringing the same design thinking into education: approaching teaching with a
+                student-centred mindset, the way a designer centres the user.
+              </p>
+              <ul>
+                <li>Designed structured, visually engaging worksheets adapted for different learning levels.</li>
+                <li>Created classroom materials that simplify complex concepts through clarity and layout.</li>
+                <li>Applied principles of empathy, accessibility and engagement in lesson planning.</li>
+                <li>Focused on improving student interaction and understanding through thoughtful design.</li>
+              </ul>
+              <p>
+                My background in UX/UI design lets me design not just interfaces but meaningful learning
+                experiences: intuitive, inclusive and engaging for every student.
+              </p>
+              <ul class="chips" aria-label="Focus areas">
+                <li>Design thinking</li><li>User-centred design</li><li>Visual communication</li>
+                <li>Accessibility</li><li>Wireframing</li><li>Figma</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRENGTHS: periodic table -->
+    <section class="section light" id="strengths" aria-labelledby="str-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="str-h">A periodic table of strengths</h2>
+          <p class="section-note js-only">Choose an element to read about it. Filter by family.</p>
+        </div>
+
+        <div class="families js-only" role="group" aria-label="Filter by family">
+          <button type="button" class="family f-teach" data-family="teach" aria-pressed="false">Teaching craft</button>
+          <button type="button" class="family f-design" data-family="design" aria-pressed="false">Design</button>
+          <button type="button" class="family f-people" data-family="people" aria-pressed="false">People</button>
+        </div>
+
+        <div class="table-wrap">
+          <ul class="elements" id="elements">
+            <li class="el f-teach" data-lens="educator">
+              <button type="button" aria-controls="el-detail"><span class="sym">Dr</span><span class="el-name">Drama &amp; role-play</span></button>
+              <p class="el-desc">I use theatre and storytelling as teaching tools, helping children step outside themselves, build confidence and make meaning through play.</p>
+            </li>
+            <li class="el f-teach" data-lens="educator engineer">
+              <button type="button" aria-controls="el-detail"><span class="sym">Sm</span><span class="el-name">Science &amp; maths education</span></button>
+              <p class="el-desc">Trained to make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall.</p>
+            </li>
+            <li class="el f-teach" data-lens="educator engineer">
+              <button type="button" aria-controls="el-detail"><span class="sym">Ha</span><span class="el-name">Hands-on learning</span></button>
+              <p class="el-desc">Learning should move, build and explore. I love activities that get children out of their seats and into the problem.</p>
+            </li>
+            <li class="el f-teach" data-lens="educator">
+              <button type="button" aria-controls="el-detail"><span class="sym">Di</span><span class="el-name">Differentiated instruction</span></button>
+              <p class="el-desc">I don't teach to the average. I look for each child's entry point and meet them there.</p>
+            </li>
+            <li class="el f-design" data-lens="designer">
+              <button type="button" aria-controls="el-detail"><span class="sym">Vd</span><span class="el-name">Visual &amp; creative design</span></button>
+              <p class="el-desc">My UX/UI background means I design learning experiences with clarity, empathy and intention: visually engaging and structurally sound.</p>
+            </li>
+            <li class="el f-people" data-lens="educator">
+              <button type="button" aria-controls="el-detail"><span class="sym">Gf</span><span class="el-name">Group facilitation</span></button>
+              <p class="el-desc">Experienced with mixed-ability groups across ages, keeping everyone engaged, included and contributing.</p>
+            </li>
+            <li class="el f-people" data-lens="educator">
+              <button type="button" aria-controls="el-detail"><span class="sym">Se</span><span class="el-name">Socio-emotional support</span></button>
+              <p class="el-desc">Patient, warm and attuned. I create environments where children feel safe enough to take risks, make mistakes and grow.</p>
+            </li>
+            <li class="el f-people" data-lens="educator engineer designer">
+              <button type="button" aria-controls="el-detail"><span class="sym">Ad</span><span class="el-name">Adaptability &amp; initiative</span></button>
+              <p class="el-desc">Responsible and energetic. I thrive in dynamic, unpredictable environments and commit fully to whatever role I take on.</p>
+            </li>
+          </ul>
+
+          <div class="detail js-only" id="el-detail" aria-live="polite">
+            <span class="detail-sym" id="detail-sym">Sm</span>
+            <h3 class="detail-name" id="detail-name">Science &amp; maths education</h3>
+            <p class="detail-family" id="detail-family">Teaching craft</p>
+            <p class="detail-desc" id="detail-desc">Trained to make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section deep" id="approach" aria-labelledby="approach-h">
+      <div class="wrap approach">
+        <h2 id="approach-h">My teaching philosophy</h2>
+        <div class="letter">
+          <p class="letter-open">
+            I believe the most powerful thing you can give a child is the experience of figuring something out
+            themselves. Not being told the answer, but being guided just enough that they arrive there and feel
+            the thrill of it.
+          </p>
+          <p>
+            That's why I build lessons around curiosity, not content. I start with questions children can
+            actually feel: “why does this happen?”, “what would change if we did it differently?”, and let the
+            learning grow from there. When a child is curious, no one needs to push them to engage.
+          </p>
+          <p>
+            My Science and Maths background taught me that even the most abstract ideas can be made concrete with
+            the right activity: a role-play, a building challenge, a real problem to solve. My UX design background
+            taught me to design for the person in front of me, not an imaginary average student. My time in a
+            preschool taught me that trust comes before learning. Always.
+          </p>
+          <p>
+            I bring all three into everything I do. Whether I'm planning a lesson, running an activity, or sitting
+            next to a child who's struggling, I keep asking: what does this child need right now to take the next step?
+          </p>
+          <p class="letter-close">
+            I'm not interested in performance. I'm interested in the quiet, proud moment when a child surprises themselves.
+          </p>
+          <p class="signature">Shruthi</p>
+        </div>
+
+        <ul class="principles">
+          <li><h3>Curiosity first</h3><p>Every good lesson starts with a question that makes children lean in. I design for curiosity before I design for content.</p></li>
+          <li><h3>Learn by doing</h3><p>Hands-on, embodied, experiential learning isn't a bonus; it's the method. Children remember what they experienced, not what they were told.</p></li>
+          <li><h3>Every child is different</h3><p>There is no “standard” learner. Differentiated instruction isn't a technique; it's respect for who each child actually is.</p></li>
+          <li><h3>Safety to try and fail</h3><p>Children take intellectual risks when they feel emotionally safe. Building that safety is always the first job, before any content.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section light contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Get in touch</h2>
+        <p class="contact-lead">Whether it's about teaching, education, design or working with children, I'd love to hear from you.</p>
+        <div class="email-row">
+          <a class="email" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a>
+          <button type="button" class="btn btn-ink js-only" data-copy="shruthi94411@gmail.com">Copy email</button>
+          <span class="copied" role="status" aria-live="polite"></span>
+        </div>
+        <dl class="contact-list">
+          <div><dt>Phone</dt><dd><a href="tel:+917671963088">+91 76719 63088</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/" target="_blank" rel="noopener">Shruthi Arogyaswamy</a></dd></div>
+          <div class="print-only"><dt>Portfolio</dt><dd><a href="https://sandeepsj.github.io/shruthi-portfolio/">sandeepsj.github.io/shruthi-portfolio</a></dd></div>
+        </dl>
+        <p><button class="btn btn-line-ink" type="button" data-print>Download as PDF</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Shruthi Arogyaswamy, Bangalore</p>
+  </footer>
+
+  <script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---- ripple tank ---- */
+  const hero = $('.hero'), canvas = $('#tank'), ctx = canvas.getContext('2d');
+  let cols, rows, cur, prev, img, t = 0, lastTouch = -1e9, running = true;
+  const lut = new Uint8ClampedArray(256 * 3);
+  const stops = [[0, [4, 22, 34]], [110, [11, 42, 61]], [150, [18, 92, 112]], [200, [47, 184, 192]], [255, [255, 228, 150]]];
+  for (let v = 0; v < 256; v++) {
+    let a = stops[0], b = stops[stops.length - 1];
+    for (let k = 0; k < stops.length - 1; k++) if (v >= stops[k][0] && v <= stops[k + 1][0]) { a = stops[k]; b = stops[k + 1]; break; }
+    const f = (v - a[0]) / Math.max(1, b[0] - a[0]);
+    for (let c = 0; c < 3; c++) lut[v * 3 + c] = a[1][c] + (b[1][c] - a[1][c]) * f;
+  }
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    const cell = r.width < 700 ? 5 : 4;
+    cols = Math.max(40, Math.ceil(r.width / cell)); rows = Math.max(40, Math.ceil(r.height / cell));
+    canvas.width = cols; canvas.height = rows;
+    cur = new Float32Array(cols * rows); prev = new Float32Array(cols * rows);
+    img = ctx.createImageData(cols, rows);
+  }
+  function drop(x, y, r, s) {
+    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {
+      const d = Math.hypot(i, j); if (d > r) continue;
+      const xx = x + i, yy = y + j; if (xx < 1 || yy < 1 || xx >= cols - 1 || yy >= rows - 1) continue;
+      cur[yy * cols + xx] += s * (Math.cos((d / r) * Math.PI) + 1) / 2;
+    }
+  }
+  function step() {
+    t++;
+    if (t - lastTouch > 240) { // two oscillating dippers: interference
+      const a = Math.sin(t * 0.42) * 14;
+      drop(Math.round(cols * 0.62), Math.round(rows * 0.78), 2, a);
+      drop(Math.round(cols * 0.8), Math.round(rows * 0.78), 2, a);
+    }
+    for (let y = 1; y < rows - 1; y++) for (let x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
+      prev[i] = ((cur[i - 1] + cur[i + 1] + cur[i - cols] + cur[i + cols]) / 2 - prev[i]) * 0.985;
+    }
+    const tmp = cur; cur = prev; prev = tmp;
+  }
+  function render() {
+    const d = img.data;
+    for (let y = 1; y < rows - 1; y++) for (let x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
+      const sh = (cur[i - 1] - cur[i + 1]) * 0.7 + (cur[i - cols] - cur[i + cols]) * 0.9;
+      const v = Math.max(0, Math.min(255, 120 + sh * 22)) | 0;
+      const o = i * 4; d[o] = lut[v * 3]; d[o + 1] = lut[v * 3 + 1]; d[o + 2] = lut[v * 3 + 2]; d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  function loop() { if (running) { step(); render(); } requestAnimationFrame(loop); }
+  size(); for (let k = 0; k < 220; k++) step(); render();
+  addEventListener('resize', () => { size(); for (let k = 0; k < 120; k++) step(); render(); });
+  if (!reduce) {
+    loop();
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(hero);
+    let lx = -1, ly = -1;
+    const at = (e) => { const r = canvas.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * cols), Math.round((e.clientY - r.top) / r.height * rows)]; };
+    hero.addEventListener('pointermove', (e) => {
+      const [x, y] = at(e); if (Math.hypot(x - lx, y - ly) < 2) return;
+      lx = x; ly = y; lastTouch = t; drop(x, y, 2, 6); hero.classList.add('touched');
+    });
+    hero.addEventListener('pointerdown', (e) => { const [x, y] = at(e); lastTouch = t; drop(x, y, 5, 40); hero.classList.add('touched'); });
+  }
+
+  /* ---- top bar turns solid after the hero ---- */
+  const bar = $('#bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+
+  /* ---- lens ---- */
+  $$('[data-set-lens]').forEach((b) => b.addEventListener('click', () => {
+    const lens = b.dataset.setLens;
+    document.body.dataset.lens = lens;
+    $$('[data-set-lens]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('[data-summary]').forEach((p) => { p.hidden = p.dataset.summary !== lens; });
+    $$('[data-lens]').forEach((el) => el.classList.toggle('lens-match', lens !== 'all' && el.dataset.lens.split(' ').includes(lens)));
+  }));
+
+  /* ---- active nav link ---- */
+  const links = new Map($$('.nav a').map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.removeAttribute('aria-current'));
+    links.get(e.target.id)?.setAttribute('aria-current', 'true');
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+
+  /* ---- periodic table ---- */
+  const famName = { 'f-teach': 'Teaching craft', 'f-design': 'Design', 'f-people': 'People' };
+  const detail = $('#el-detail');
+  function select(li) {
+    $$('.el').forEach((x) => x.classList.toggle('selected', x === li));
+    const fam = [...li.classList].find((c) => c.startsWith('f-'));
+    detail.style.setProperty('--fam', getComputedStyle(li).getPropertyValue('--fam'));
+    $('#detail-sym').textContent = $('.sym', li).textContent;
+    $('#detail-name').textContent = $('.el-name', li).textContent;
+    $('#detail-family').textContent = famName[fam];
+    $('#detail-desc').textContent = $('.el-desc', li).textContent;
+    detail.classList.remove('swap'); void detail.offsetWidth; detail.classList.add('swap');
+  }
+  $$('.el').forEach((li) => $('button', li).addEventListener('click', () => select(li)));
+  select($$('.el')[1]);
+  $$('[data-family]').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    $$('[data-family]').forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
+    $$('.el').forEach((li) => li.classList.toggle('filtered-out', on && !li.classList.contains('f-' + b.dataset.family)));
+  }));
+
+  /* ---- copy email ---- */
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const out = $('.copied');
+    try { await navigator.clipboard.writeText(b.dataset.copy); out.textContent = 'Copied'; }
+    catch { out.textContent = 'Press Ctrl+C to copy'; }
+    setTimeout(() => { out.textContent = ''; }, 2500);
+  }));
+
+  /* ---- print ---- */
+  $$('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  let closed = [];
+  addEventListener('beforeprint', () => { closed = $$('details:not([open])'); closed.forEach((d) => { d.open = true; }); });
+  addEventListener('afterprint', () => closed.forEach((d) => { d.open = false; }));
+})();
+
+</script>
+</body>
+</html>
