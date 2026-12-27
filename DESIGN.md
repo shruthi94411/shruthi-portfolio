@@ -19,31 +19,36 @@ The single source of truth for how this portfolio looks. Every design skill in
   educator with an engineer's rigour and a designer's eye, and make it easy to
   contact her or download the PDF.
 
-## 2. Direction: "Exercise book"
+## 2. Direction: "Blackboard" (chosen by Shruthi from 10 variations, 2026-12-27)
 
-The page is an Indian school ruled notebook: cool white paper, faint blue ruling,
-a red margin rule, and royal-blue fountain-pen ink. The left margin holds real
-information (dates, places, schools). Handwriting appears only as a few red-pen
-annotations and her signature.
+The whole page is one long classroom blackboard in a wooden frame, with a chalk
+ledge at the bottom. Headings are chalk lettering; a few paper things are pinned
+to the board (polaroid, index cards, a class-rules poster). It is her
+daily material as a teacher, and it invites play.
 
 Vibe words:
-- **Ruled.** Everything sits on a grid and a margin. Rules out free-floating
-  blobs and stickers.
-- **Legible.** The text face was designed for low-vision readers, which matches
-  her inclusive-education work. Rules out decorative display type for body text.
-- **Hand-marked.** At most three handwritten marks on the page. Rules out
-  handwriting fonts used for whole headings.
+- **Hands-on.** Visitors pick up chalk and draw on the board; the page answers.
+- **Classroom.** Lesson, quiz, show your working, class rules, homework: the
+  section names come from a school day, not from a portfolio template.
+- **Legible.** Body text stays in Atkinson Hyperlegible Next; handwriting is for
+  headings and short notes only.
 
-## 3. Reference anchors [decide]
+Interactions (each one shows something):
+1. **Draw on the board (hero).** Four chalk colours and a duster on the wooden
+   ledge. On touch screens you pick up a chalk first, so the page still scrolls.
+2. **Name written in chalk** on load: the one orchestrated motion moment.
+3. **"Show your working"** expands each experience entry (`<details>`).
+4. **Pop quiz** for strengths: reveal answers, with a running score.
+5. **Copy email** with confirmation; **Download as PDF** prints a clean,
+   light version.
 
-Add 1–3 real references (URLs or images in `design/refs/`) and say what to take
-from each one. Adjectives alone produce generic output.
+## 3. Reference anchors
 
 | Reference | Take from it | Do not take |
 |-----------|--------------|-------------|
-| Classmate / Camlin school exercise books | Red double margin rule, faint blue ruling, royal-blue ink | Cartoon covers and brand marks |
-| A teacher's red-pen marking | Sparse margin notes, one underline that draws itself | Grades, crosses, corrections |
-| Braille Institute's Atkinson Hyperlegible specimen | Strong weight contrast in one family, generous spacing | — |
+| A green school blackboard with a wooden frame and chalk ledge | Slate green, chalk dust, the ledge as a toolbar | Clip-art apples and ABC borders |
+| Teacher's board work | Underlines, boxed answers, ticks, "show your working" | Grades and red crosses |
+| Notice-board pins | A few paper items pinned at angles | Cluttered collage |
 
 ## 4. Banned defaults (hard rules)
 
@@ -79,69 +84,51 @@ as a deliberate choice.
 - No "→" at the end of every link or button.
 - No big-number stat row ("1+ year", "100% child-first") unless the numbers are
   meaningful.
-- No marquee ticker, floating tilted tags, magnetic buttons, or fade-up on every
-  section. Allow one orchestrated motion moment at most.
+- No marquee ticker, magnetic buttons, confetti, custom cursors, or fade-up on
+  every section. One orchestrated motion moment (the name written in chalk);
+  every other motion answers a visitor's action (draw, open, reveal, copy).
 
-## 5. Tokens [decide → lock after the hero is approved]
-
-Put these in `:root` at the top of `style.css`. Use named, semantic tokens only.
-No raw hex values in rules.
+## 5. Tokens
 
 ```
 Color
-  --paper:   #F6F8FB   cool exercise-book white
-  --rule:    #DCE4F0   faint blue ruling, hairlines
-  --ink:     #161E33   blue-black body text
-  --pencil:  #4F5870   secondary text, margin facts
-  --blue:    #1F33A6   royal fountain-pen ink: display type, links
-  --red:     #C42A37   margin rule and red-pen notes only (contrast 5.1:1)
+  --slate:   #24382F   board
+  --slate-2: #2C4438   board highlights, cards on the board
+  --chalk:   #F2F0E6   main chalk / body text on the board
+  --chalk-2: #C9D3CB   secondary chalk text
+  --yellow:  #F7E27A   headings, key chalk marks
+  --pink:    #F4A6B8   notes, dates
+  --blue:    #9FD3F2   sub-headings, links
+  --wood:    #7A4E2D   frame and ledge
+  --paper:   #FFFDF7   pinned paper items (with --ink #2B2B2B text)
 
 Type
-  text + display: "Atkinson Hyperlegible Next", 200–800. Display is 800 with
-                  tight tracking; lede text is 300.
-  hand:           "Kalam" 400/700 (Indian Type Foundry). Red-pen notes and the
-                  signature only.
-  scale:          16 · 18 (body) · 22 · 28 · 40 · 64 · 104–160 (name)
-  measure:        62ch body
+  headings: "Cabin Sketch" 700 (chalk lettering), roughened by an SVG filter
+  notes:    "Patrick Hand" (short chalk notes, captions, quiz)
+  body:     "Atkinson Hyperlegible Next" 400/700
+  scale:    16 · 18 (body) · 24 (notes) · 40–64 (h2) · 56–128 (name)
 
-Space    8px base; ruling pitch 32px (= body line-height 2rem)
-Radius   0 everywhere (it is paper), except the photo: none either
-Motion   one moment: the red-pen underline under the name draws once on load.
-         Everything else is static. Reduced motion shows it already drawn.
+Radius   paper items 2–4px; buttons on the ledge 999px; nothing else rounded
+Motion   name writes in once (1.6s); hover lifts pinned paper by 2px
 ```
 
-## 6. Layout concept [decide]
-
-Write one sentence plus an ASCII wireframe for the hero and for one case study.
-
-Two columns on every section: a 200px margin on the left of a red double rule,
-and the page column on the right. Content is left-aligned and ragged-right.
+## 6. Layout concept
 
 ```
-HERO (desktop)
-+------------+|+-------------------------------------------------+
-| Shruthi A. ||  About  Experience  Skills  Approach   Contact   |
-|            ||                                                 |
-| Bangalore  ||  Shruthi                              +-------+ |
-|            ||  Arogyaswamy                          | photo | |
-| (red pen:  ||  ~~~~~~~~~~~~ (red underline draws)   |       | |
-|  "science  ||                                       +-------+ |
-|  & maths") ||  Engineer, then teacher. Now designing how      |
-|            ||  children learn science and mathematics.        |
-| 2019–23    ||  B.Tech ECE, BVRIT Hyderabad                    |
-| 1 year     ||  Pre-primary teacher, Footprints                |
-| now        ||  B.Ed, CHRIST University                        |
-+------------+|+-------------------------------------------------+
-
-EXPERIENCE ENTRY
-| Phase 1    ||  B.Ed teaching internship                       |
-| Grades 6–9 ||  Pre-service educator, science & maths          |
-| Bengaluru  ||  paragraph … bullets …                          |
-|            ||  Focus: Differentiated instruction, …           |
++=========================== wood frame ===========================+
+| Lesson 1: who is your new teacher?            [polaroid photo]   |
+| SHRUTHI                                       "that's me!"       |
+| AROGYASWAMY  (written in chalk)                                  |
+| engineer + educator + designer                                   |
+|  ~ doodles anyone can draw ~                                     |
+|==== ledge: [white][yellow][pink][blue] chalk   [duster] =========|
+| About ......... index cards pinned: B.Ed, B.Tech                 |
+| Experience .... chalk timeline, [Show your working] per entry    |
+| Pop quiz ...... 8 questions, reveal answers, score 0/8           |
+| Philosophy .... chalk letter + pinned "Class rules" poster       |
+| Homework ...... email (copy), phone, LinkedIn, PDF               |
++==================================================================+
 ```
-
-On mobile the margin collapses to a narrow red rule on the left, and margin
-facts move above each entry as a small pencil-grey line.
 
 ## 7. Quality floor (always)
 
@@ -163,3 +150,4 @@ facts move above each entry as a small pencil-grey line.
 | 2026-12-22 | Each `.row` carries its own ruling; every line-height is a multiple of `--line` per breakpoint | Text must sit on the ruled lines, and per-row ruling stops small drifts from adding up |
 | 2026-12-22 | Name sizes are fixed per breakpoint (2.75 / 3.75 / 5.5 / 7.25rem), not fluid; the photo sits beside the name from 1100px up | Fluid sizes broke the line grid; checked to fit at 360–1600px |
 | 2026-12-22 | Below 720px the margin collapses to a rule at the left edge, and margin facts become a line above each entry | No room for a margin column on phones |
+| 2026-12-27 | Shruthi chose the Blackboard variation (03) out of 10; built it into the full site | She found the exercise book too basic and asked for interactivity |

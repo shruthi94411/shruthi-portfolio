@@ -1,312 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shruthi Arogyaswamy: science and mathematics educator, designer</title>
   <meta name="description" content="Electronics engineer turned science and mathematics educator, B.Ed student at CHRIST University, and UX/UI designer, based in Bangalore." />
+  <meta name="theme-color" content="#24382F" />
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- roughens chalk lettering edges -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="chalky">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
+    </filter>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead row">
-    <a class="margin masthead-name" href="#top">Shruthi Arogyaswamy</a>
-    <nav class="page" aria-label="Sections">
-      <ul class="nav">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#approach">Approach</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <header class="timetable">
+    <a class="brand" href="#top">Shruthi A.</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#quiz">Strengths</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main">
 
-    <!-- HERO -->
-    <section class="hero row" id="top" aria-labelledby="name">
-      <div class="margin hero-margin">
-        <p>Bangalore, India</p>
-        <p class="pen pen-hero">open to teaching roles</p>
-      </div>
-      <div class="page hero-page">
+    <!-- HERO: a board you can draw on -->
+    <section class="hero frame" id="top" aria-labelledby="name">
+      <canvas class="draw" id="draw" aria-hidden="true"></canvas>
+      <div class="hero-inner">
         <div class="hero-text">
-          <h1 id="name" class="name">
-            <span>Shruthi</span>
-            <span class="name-last">Arogyaswamy
-              <svg class="underline" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path d="M4 15 C 120 6, 260 20, 420 10 S 560 8, 596 13" pathLength="1" />
-              </svg>
-            </span>
-          </h1>
-          <p class="lede">Engineer, then teacher. Now designing how children learn science and mathematics.</p>
-          <ol class="path" aria-label="My path so far">
-            <li><span class="path-when">2019–2023</span> <span>B.Tech, Electronics &amp; Communication Engineering, BVRIT Hyderabad</span></li>
-            <li><span class="path-when">1 year</span> <span>Pre-primary teacher, Footprints Education, Bangalore</span></li>
-            <li><span class="path-when">Now</span> <span>B.Ed, Physical Science &amp; Mathematics, CHRIST University, Bangalore</span></li>
-          </ol>
-          <p class="actions">
-            <a class="button" href="#approach">Read my teaching philosophy</a>
-            <a class="text-link" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a>
+          <p class="note">Lesson 1: who is your new teacher?</p>
+          <h1 id="name" class="name chalk"><span class="w1">Shruthi</span> <span class="w2">Arogyaswamy</span></h1>
+          <p class="hero-sub">
+            Electronics engineer turned Science &amp; Maths educator, and a UX/UI designer.
+            B.Ed at CHRIST University, Bangalore.
+          </p>
+          <p class="equation note">engineering + empathy + design = curious children</p>
+          <p class="hero-actions">
+            <a class="chalk-btn" href="#philosophy">Read my teaching philosophy</a>
+            <a class="chalk-btn ghost" href="#contact">Say hello</a>
           </p>
         </div>
-        <figure class="portrait">
+        <figure class="polaroid">
           <img src="avatar.jpeg" width="878" height="1317" alt="Shruthi Arogyaswamy, smiling, outdoors among trees" />
+          <figcaption>that's me!</figcaption>
         </figure>
       </div>
+      <!-- the chalk ledge: the drawing toolbar -->
+      <div class="ledge js-only" role="toolbar" aria-label="Chalk and duster">
+        <button type="button" class="stick" style="--c:#F2F0E6" data-chalk="#F2F0E6" aria-pressed="true"><span class="sr">White chalk</span></button>
+        <button type="button" class="stick" style="--c:#F7E27A" data-chalk="#F7E27A" aria-pressed="false"><span class="sr">Yellow chalk</span></button>
+        <button type="button" class="stick" style="--c:#F4A6B8" data-chalk="#F4A6B8" aria-pressed="false"><span class="sr">Pink chalk</span></button>
+        <button type="button" class="stick" style="--c:#9FD3F2" data-chalk="#9FD3F2" aria-pressed="false"><span class="sr">Blue chalk</span></button>
+        <button type="button" class="duster" id="duster">Wipe the board</button>
+        <button type="button" class="done" id="done">Done</button>
+      </div>
+      <p class="draw-hint js-only"><span class="fine">Pick up a chalk and draw anywhere on the board.</span><span class="coarse">Tap a chalk to draw. Tap Done to scroll.</span></p>
     </section>
 
+    <div class="frame long">
     <!-- ABOUT -->
     <section class="section" id="about" aria-labelledby="about-h">
-      <div class="row">
-        <div class="margin"></div>
-        <div class="page">
-          <h2 id="about-h">About me</h2>
-          <div class="prose">
-            <p>
-              I'm Shruthi Arogyaswamy. I trained as an Electronics &amp; Communication engineer at
-              BVRIT Hyderabad College of Engineering for Women (JNTU-affiliated, 2019–2023): a foundation
-              in systems thinking and first-principles problem-solving that I now bring into the classroom.
-              Today I'm an aspiring Physical Science and Mathematics educator, pursuing my Bachelor of
-              Education at CHRIST (Deemed to be University), Bangalore, to change the way students
-              experience learning by making complex ideas accessible, exciting and personal.
-            </p>
-            <p>
-              My path into education was shaped by a real love for children. After a year as a
-              Pre-Primary Teacher at Footprints Education, I saw firsthand how the right environment
-              (safe, playful and full of possibility) changes everything for a child.
-              That conviction drives everything I do.
-            </p>
-            <p>
-              I'm also a UX/UI designer, which means I think visually, work with empathy, and approach
-              every learning experience as something to be thoughtfully designed, not just delivered.
-              I believe every child learns differently, and I enjoy the creative challenge of adapting to that.
-            </p>
-          </div>
+      <h2 id="about-h" class="chalk">About me</h2>
+      <div class="about">
+        <div class="about-text">
+          <p>
+            I'm Shruthi Arogyaswamy. I trained as an Electronics &amp; Communication engineer at
+            BVRIT Hyderabad College of Engineering for Women (JNTU-affiliated, 2019–2023): a foundation
+            in systems thinking and first-principles problem-solving that I now bring into the classroom.
+            Today I'm an aspiring Physical Science and Mathematics educator, pursuing my Bachelor of
+            Education at CHRIST (Deemed to be University), Bangalore, to change the way students
+            experience learning by making complex ideas accessible, exciting and personal.
+          </p>
+          <p>
+            My path into education was shaped by a real love for children. After a year as a
+            Pre-Primary Teacher at Footprints Education, I saw firsthand how the right environment
+            (safe, playful and full of possibility) changes everything for a child.
+            <span class="underlined">That conviction drives everything I do.</span>
+          </p>
+          <p>
+            I'm also a UX/UI designer, which means I think visually, work with empathy, and approach
+            every learning experience as something to be thoughtfully designed, not just delivered.
+            I believe every child learns differently, and I enjoy the creative challenge of adapting to that.
+          </p>
         </div>
-      </div>
-
-      <h3 class="row-heading row"><span class="margin"></span><span class="page">Education</span></h3>
-      <div class="row entry">
-        <div class="margin entry-margin">
-          <p>2-year programme</p>
-          <p>NCTE-accredited</p>
-        </div>
-        <div class="page">
-          <h4>Bachelor of Education, CHRIST University</h4>
-          <p>Physical Science and Mathematics. Pedagogy, inclusive education, educational research,
-            the IB Educator Certificate (IBEC) pathway, and school internships.</p>
-        </div>
-      </div>
-      <div class="row entry">
-        <div class="margin entry-margin">
-          <p>2019–2023</p>
-          <p>JNTU-affiliated</p>
-        </div>
-        <div class="page">
-          <h4>B.Tech, Electronics &amp; Communication Engineering</h4>
-          <p>BVRIT Hyderabad College of Engineering for Women. A foundation in signals, systems and
-            applied problem-solving: the rigour I now bring to teaching science and maths.</p>
+        <div class="cards">
+          <article class="card pin-a">
+            <p class="card-when">Now: 2-year, NCTE-accredited</p>
+            <h3>Bachelor of Education, CHRIST University</h3>
+            <p>Physical Science and Mathematics. Pedagogy, inclusive education, educational research,
+              the IB Educator Certificate (IBEC) pathway, and school internships.</p>
+          </article>
+          <article class="card pin-b">
+            <p class="card-when">2019–2023, JNTU-affiliated</p>
+            <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+            <p>BVRIT Hyderabad College of Engineering for Women. Signals, systems and applied
+              problem-solving: the rigour I now bring to teaching science and maths.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section class="section" id="experience" aria-labelledby="exp-h">
-      <div class="row">
-        <div class="margin"></div>
-        <div class="page"><h2 id="exp-h">Experience</h2></div>
-      </div>
+      <h2 id="exp-h" class="chalk">Experience</h2>
+      <p class="note section-note js-only">Tap “Show your working” to see the details.</p>
 
-      <article class="row entry">
-        <div class="margin entry-margin">
-          <p>CHRIST University</p>
-          <p>Grades 6–9</p>
-          <p>Bengaluru</p>
-        </div>
-        <div class="page">
-          <h3>B.Ed teaching internship, phase 1</h3>
-          <p class="role">Pre-service educator, Science &amp; Mathematics</p>
-          <div class="prose">
-            <p>
-              Taught Science and Mathematics to Grades 6–9 at St. Francis School (ICSE), Bengaluru,
-              bridging theory and classroom practice through activity-based and ICT-integrated methods
-              that replace passive listening with active discovery.
-            </p>
-            <ul>
-              <li>Designed concept-based tasks that turned textbook theory into hands-on discovery: students building, testing and figuring things out for themselves.</li>
-              <li>Used role-play and drama to bring Science and Maths to life: students acting out molecular behaviour, simulating mathematical patterns, and embodying real-world scenarios.</li>
-              <li>Created real-life problem-solving scenarios that made abstract concepts feel urgent, relevant and exciting.</li>
-              <li>Applied differentiated instruction across mixed-ability classrooms, meeting each student where they were, not where the syllabus expected them to be.</li>
-              <li>Managed high-energy, interactive learning environments with clarity, calm and confidence.</li>
-            </ul>
-            <p>As part of the school immersion programme, I visited five different educational settings:</p>
-            <dl class="visits">
-              <div><dt>Christ Special School</dt><dd>individualised support for children with special needs</dd></div>
-              <div><dt>Bosco Yuvakendra &amp; Bosco Mane</dt><dd>welfare programmes for at-risk youth</dd></div>
-              <div><dt>Karnataka Public School</dt><dd>how a government school runs, including the mid-day meal</dd></div>
-              <div><dt>Christ Junior College (IBDP)</dt><dd>inquiry-based, higher-order learning</dd></div>
-              <div><dt>St. Antony's High School</dt><dd>holistic student support and welfare systems</dd></div>
-            </dl>
-          </div>
-          <p class="focus"><span>Focus:</span> differentiated instruction, activity-based learning, role-play and drama, inclusive education, ICT integration, IB exposure.</p>
-        </div>
-      </article>
-
-      <article class="row entry">
-        <div class="margin entry-margin">
-          <p>1 year</p>
-          <p>HSR Layout, Bangalore</p>
-          <p class="pen pen-entry">IEPs for children with autism &amp; ADHD</p>
-        </div>
-        <div class="page">
-          <h3>Footprints Education</h3>
-          <p class="role">Pre-primary teacher</p>
-          <div class="prose">
-            <p>
-              Cared for toddlers and preschoolers at one of India's largest preschool and daycare chains
-              (219 centres across 29 cities). It gave me a foundational understanding of children: how they
-              trust, how they explore, and how much the adults around them matter.
-            </p>
-            <ul>
-              <li>Facilitated structured play and learning activities using the HighScope curriculum, a research-backed, active-learning model.</li>
-              <li>Built lasting relationships with children through patience, warmth and consistency.</li>
-              <li>Managed group dynamics in structured and free-play settings, keeping every child engaged, included and emotionally safe.</li>
-              <li>Kept a stimulating environment where children felt free to explore and express themselves.</li>
-              <li>Supported parent communication and contributed to tracking each child's learning progress.</li>
-              <li>Developed and implemented Individualised Education Plans (IEPs) with differentiated strategies for students with autism and ADHD, so every child was actively engaged and included.</li>
-              <li>Saw clear improvements in students' participation, focus and confidence through consistent, tailored support.</li>
-            </ul>
-          </div>
-          <p class="focus"><span>Focus:</span> HighScope curriculum, activity-based learning, student agency, classroom management, socio-emotional learning, child safety and care, IEPs and differentiated instruction, inclusive classrooms.</p>
-        </div>
-      </article>
-
-      <article class="row entry">
-        <div class="margin entry-margin">
-          <p>Ongoing</p>
-          <p>Figma</p>
-        </div>
-        <div class="page">
-          <h3>UX/UI design</h3>
-          <p class="role">Designer and visual thinker</p>
-          <div class="prose">
-            <p>
-              I began in UX/UI with a foundation in user-centred design, creating intuitive, engaging digital
-              experiences. At Thulam Foods Pvt. Ltd. I designed the website and product packaging, translating
-              the brand identity into a cohesive visual experience in Figma, from wireframes to high-fidelity UI.
-            </p>
-            <p>
-              Over time I started bringing the same design thinking into education: approaching teaching with a
-              student-centred mindset, the way a designer centres the user.
-            </p>
-            <ul>
-              <li>Designed structured, visually engaging worksheets adapted for different learning levels.</li>
-              <li>Created classroom materials that simplify complex concepts through clarity and layout.</li>
-              <li>Applied principles of empathy, accessibility and engagement in lesson planning.</li>
-              <li>Focused on improving student interaction and understanding through thoughtful design.</li>
-            </ul>
-            <p>
-              My background in UX/UI design lets me design not just interfaces but meaningful learning
-              experiences: intuitive, inclusive and engaging for every student.
-            </p>
-          </div>
-          <p class="focus"><span>Focus:</span> design thinking, user-centred design, visual learning and communication, accessibility, wireframing, Figma.</p>
-        </div>
-      </article>
+      <ol class="timeline">
+        <li>
+          <details class="job" open>
+            <summary>
+              <span class="job-when note">CHRIST University, Grades 6–9, Bengaluru</span>
+              <span class="job-title">B.Ed teaching internship, phase 1</span>
+              <span class="job-role">Pre-service educator, Science &amp; Mathematics</span>
+              <span class="show"><span class="when-closed">Show your working</span><span class="when-open">Hide working</span></span>
+            </summary>
+            <div class="job-body">
+              <p>
+                Taught Science and Mathematics to Grades 6–9 at St. Francis School (ICSE), Bengaluru,
+                bridging theory and classroom practice through activity-based and ICT-integrated methods
+                that replace passive listening with active discovery.
+              </p>
+              <ul>
+                <li>Designed concept-based tasks that turned textbook theory into hands-on discovery: students building, testing and figuring things out for themselves.</li>
+                <li>Used role-play and drama to bring Science and Maths to life: students acting out molecular behaviour, simulating mathematical patterns, and embodying real-world scenarios.</li>
+                <li>Created real-life problem-solving scenarios that made abstract concepts feel urgent, relevant and exciting.</li>
+                <li>Applied differentiated instruction across mixed-ability classrooms, meeting each student where they were, not where the syllabus expected them to be.</li>
+                <li>Managed high-energy, interactive learning environments with clarity, calm and confidence.</li>
+              </ul>
+              <h4 class="note">School immersion programme: five different settings</h4>
+              <dl class="visits">
+                <div><dt>Christ Special School</dt><dd>individualised support for children with special needs</dd></div>
+                <div><dt>Bosco Yuvakendra &amp; Bosco Mane</dt><dd>welfare programmes for at-risk youth</dd></div>
+                <div><dt>Karnataka Public School</dt><dd>how a government school runs, including the mid-day meal</dd></div>
+                <div><dt>Christ Junior College (IBDP)</dt><dd>inquiry-based, higher-order learning</dd></div>
+                <div><dt>St. Antony's High School</dt><dd>holistic student support and welfare systems</dd></div>
+              </dl>
+              <p class="focus"><span class="note">Focus:</span> differentiated instruction, activity-based learning, role-play and drama, inclusive education, ICT integration, IB exposure.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="job">
+            <summary>
+              <span class="job-when note">1 year, HSR Layout, Bangalore</span>
+              <span class="job-title">Footprints Education</span>
+              <span class="job-role">Pre-primary teacher</span>
+              <span class="show"><span class="when-closed">Show your working</span><span class="when-open">Hide working</span></span>
+            </summary>
+            <div class="job-body">
+              <p>
+                Cared for toddlers and preschoolers at one of India's largest preschool and daycare chains
+                (219 centres across 29 cities). It gave me a foundational understanding of children: how they
+                trust, how they explore, and how much the adults around them matter.
+              </p>
+              <ul>
+                <li>Facilitated structured play and learning activities using the HighScope curriculum, a research-backed, active-learning model.</li>
+                <li>Built lasting relationships with children through patience, warmth and consistency.</li>
+                <li>Managed group dynamics in structured and free-play settings, keeping every child engaged, included and emotionally safe.</li>
+                <li>Kept a stimulating environment where children felt free to explore and express themselves.</li>
+                <li>Supported parent communication and contributed to tracking each child's learning progress.</li>
+                <li>Developed and implemented Individualised Education Plans (IEPs) with differentiated strategies for students with autism and ADHD, so every child was actively engaged and included.</li>
+                <li>Saw clear improvements in students' participation, focus and confidence through consistent, tailored support.</li>
+              </ul>
+              <p class="focus"><span class="note">Focus:</span> HighScope curriculum, activity-based learning, student agency, classroom management, socio-emotional learning, child safety and care, IEPs and differentiated instruction, inclusive classrooms.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="job">
+            <summary>
+              <span class="job-when note">Ongoing, in Figma</span>
+              <span class="job-title">UX/UI design</span>
+              <span class="job-role">Designer and visual thinker</span>
+              <span class="show"><span class="when-closed">Show your working</span><span class="when-open">Hide working</span></span>
+            </summary>
+            <div class="job-body">
+              <p>
+                I began in UX/UI with a foundation in user-centred design, creating intuitive, engaging digital
+                experiences. At Thulam Foods Pvt. Ltd. I designed the website and product packaging, translating
+                the brand identity into a cohesive visual experience in Figma, from wireframes to high-fidelity UI.
+              </p>
+              <p>
+                Over time I started bringing the same design thinking into education: approaching teaching with a
+                student-centred mindset, the way a designer centres the user.
+              </p>
+              <ul>
+                <li>Designed structured, visually engaging worksheets adapted for different learning levels.</li>
+                <li>Created classroom materials that simplify complex concepts through clarity and layout.</li>
+                <li>Applied principles of empathy, accessibility and engagement in lesson planning.</li>
+                <li>Focused on improving student interaction and understanding through thoughtful design.</li>
+              </ul>
+              <p>
+                My background in UX/UI design lets me design not just interfaces but meaningful learning
+                experiences: intuitive, inclusive and engaging for every student.
+              </p>
+              <p class="focus"><span class="note">Focus:</span> design thinking, user-centred design, visual learning and communication, accessibility, wireframing, Figma.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills" aria-labelledby="skills-h">
-      <div class="row">
-        <div class="margin"></div>
-        <div class="page">
-          <h2 id="skills-h">Skills and strengths</h2>
-          <dl class="pairs">
-            <div><dt>Drama and role-play</dt><dd>I use theatre and storytelling as teaching tools, helping children step outside themselves, build confidence and make meaning through play.</dd></div>
-            <div><dt>Science and maths education</dt><dd>Trained to make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall.</dd></div>
-            <div><dt>Visual and creative design</dt><dd>My UX/UI background means I design learning experiences with clarity, empathy and intention: visually engaging and structurally sound.</dd></div>
-            <div><dt>Hands-on, active learning</dt><dd>Learning should move, build and explore. I love activities that get children out of their seats and into the problem.</dd></div>
-            <div><dt>Differentiated instruction</dt><dd>I don't teach to the average. I look for each child's entry point and meet them there.</dd></div>
-            <div><dt>Group facilitation</dt><dd>Experienced with mixed-ability groups across ages, keeping everyone engaged, included and contributing.</dd></div>
-            <div><dt>Socio-emotional support</dt><dd>Patient, warm and attuned. I create environments where children feel safe enough to take risks, make mistakes and grow.</dd></div>
-            <div><dt>Adaptability and initiative</dt><dd>Responsible and energetic. I thrive in dynamic, unpredictable environments and commit fully to whatever role I take on.</dd></div>
-          </dl>
-        </div>
-      </div>
+    <!-- STRENGTHS: pop quiz -->
+    <section class="section" id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h" class="chalk">Pop quiz: what am I good at?</h2>
+      <p class="note section-note js-only">Reveal the answers. <span class="score" id="score" aria-live="polite">Score: 0 of 8 revealed</span></p>
+      <ol class="quiz" id="quiz-list">
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">How do you use drama and role-play?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">I use theatre and storytelling as teaching tools, helping children step outside themselves, build confidence and make meaning through play.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">How do you teach science and maths?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">I make abstract concepts tangible. I design challenges, experiments and activities that make learners think, not just recall.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">What does hands-on learning look like?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">Learning should move, build and explore. I love activities that get children out of their seats and into the problem.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">How do you handle mixed abilities?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">Differentiated instruction. I don't teach to the average: I look for each child's entry point and meet them there.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">Where does design come in?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">My UX/UI background means I design learning experiences with clarity, empathy and intention: visually engaging and structurally sound.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">Can you run a group?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">Yes. I'm experienced with mixed-ability groups across ages, keeping everyone engaged, included and contributing.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">How do you support children emotionally?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">Patiently, warmly and attentively. I create environments where children feel safe enough to take risks, make mistakes and grow.</p>
+        </li>
+        <li class="q">
+          <button type="button" aria-expanded="false"><span class="q-q">What if the plan changes?</span><span class="q-tick" aria-hidden="true"></span></button>
+          <p class="a">I adapt. I'm responsible and energetic, I thrive in dynamic, unpredictable environments, and I commit fully to whatever role I take on.</p>
+        </li>
+      </ol>
+      <p class="js-only"><button type="button" class="chalk-btn ghost small" id="reveal-all">Reveal all answers</button></p>
     </section>
 
-    <!-- APPROACH -->
-    <section class="section" id="approach" aria-labelledby="approach-h">
-      <div class="row">
-        <div class="margin"></div>
-        <div class="page">
-          <h2 id="approach-h">My teaching philosophy</h2>
-          <div class="letter">
-            <p>
-              I believe the most powerful thing you can give a child is the experience of figuring something out
-              themselves. Not being told the answer, but being guided just enough that they arrive there and feel
-              the thrill of it.
-            </p>
-            <p>
-              That's why I build lessons around curiosity, not content. I start with questions children can
-              actually feel: “why does this happen?”, “what would change if we did it differently?”, and let the
-              learning grow from there. When a child is curious, no one needs to push them to engage.
-            </p>
-            <p>
-              My Science and Maths background taught me that even the most abstract ideas can be made concrete with
-              the right activity: a role-play, a building challenge, a real problem to solve. My UX design background
-              taught me to design for the person in front of me, not an imaginary average student. My time in a
-              preschool taught me that trust comes before learning. Always.
-            </p>
-            <p>
-              I bring all three into everything I do. Whether I'm planning a lesson, running an activity, or sitting
-              next to a child who's struggling, I keep asking: what does this child need right now to take the next step?
-            </p>
-            <p>
-              I'm not interested in performance. I'm interested in the quiet, proud moment when a child surprises themselves.
-            </p>
-            <p class="signature">Shruthi</p>
-          </div>
-
-          <h3 class="subhead">Four things I hold to</h3>
-          <dl class="pairs">
-            <div><dt>Curiosity first</dt><dd>Every good lesson starts with a question that makes children lean in. I design for curiosity before I design for content.</dd></div>
-            <div><dt>Learn by doing</dt><dd>Hands-on, embodied, experiential learning isn't a bonus; it's the method. Children remember what they experienced, not what they were told.</dd></div>
-            <div><dt>Every child is different</dt><dd>There is no “standard” learner. Differentiated instruction isn't a technique; it's respect for who each child actually is.</dd></div>
-            <div><dt>Safety to try and fail</dt><dd>Children take intellectual risks when they feel emotionally safe. Building that safety is always the first job, before any content.</dd></div>
-          </dl>
+    <!-- PHILOSOPHY -->
+    <section class="section" id="philosophy" aria-labelledby="phil-h">
+      <h2 id="phil-h" class="chalk">My teaching philosophy</h2>
+      <div class="philosophy">
+        <div class="letter">
+          <p class="letter-big">
+            I believe the most powerful thing you can give a child is the experience of
+            <span class="underlined">figuring something out themselves.</span>
+            Not being told the answer, but being guided just enough that they arrive there and feel the thrill of it.
+          </p>
+          <p>
+            That's why I build lessons around curiosity, not content. I start with questions children can
+            actually feel: “why does this happen?”, “what would change if we did it differently?”, and let the
+            learning grow from there. When a child is curious, no one needs to push them to engage.
+          </p>
+          <p>
+            My Science and Maths background taught me that even the most abstract ideas can be made concrete with
+            the right activity: a role-play, a building challenge, a real problem to solve. My UX design background
+            taught me to design for the person in front of me, not an imaginary average student. My time in a
+            preschool taught me that <span class="boxed">trust comes before learning. Always.</span>
+          </p>
+          <p>
+            I bring all three into everything I do. Whether I'm planning a lesson, running an activity, or sitting
+            next to a child who's struggling, I keep asking: what does this child need right now to take the next step?
+          </p>
+          <p>
+            I'm not interested in performance. I'm interested in the quiet, proud moment when a child surprises themselves.
+          </p>
+          <p class="signature">Shruthi</p>
         </div>
+        <aside class="poster" aria-labelledby="rules-h">
+          <h3 id="rules-h">Class rules</h3>
+          <ol>
+            <li><b>Curiosity first.</b> Every good lesson starts with a question that makes children lean in. I design for curiosity before I design for content.</li>
+            <li><b>Learn by doing.</b> Hands-on, embodied, experiential learning isn't a bonus; it's the method. Children remember what they experienced, not what they were told.</li>
+            <li><b>Every child is different.</b> There is no “standard” learner. Differentiated instruction isn't a technique; it's respect for who each child actually is.</li>
+            <li><b>Safety to try and fail.</b> Children take intellectual risks when they feel emotionally safe. Building that safety is always the first job, before any content.</li>
+          </ol>
+        </aside>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-h">
-      <div class="row">
-        <div class="margin"></div>
-        <div class="page">
-          <h2 id="contact-h">Get in touch</h2>
-          <p class="lede">Whether it's about teaching, education, design or working with children, I'd love to hear from you.</p>
-          <p class="email"><a href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a></p>
-          <dl class="contact-list">
-            <div><dt>Phone</dt><dd><a href="tel:+917671963088">+91 76719 63088</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/" target="_blank" rel="noopener">Shruthi Arogyaswamy</a></dd></div>
-            <div class="print-only"><dt>Portfolio</dt><dd><a href="https://sandeepsj.github.io/shruthi-portfolio/">sandeepsj.github.io/shruthi-portfolio</a></dd></div>
-          </dl>
-          <p class="contact-actions"><button class="button button-quiet" type="button" data-print>Download as PDF</button></p>
-        </div>
+      <h2 id="contact-h" class="chalk">Homework: say hello</h2>
+      <p class="contact-lead">Whether it's about teaching, education, design or working with children, I'd love to hear from you.</p>
+      <div class="email-row">
+        <a class="email chalk" href="mailto:shruthi94411@gmail.com">shruthi94411@gmail.com</a>
+        <button type="button" class="chalk-btn small js-only" data-copy="shruthi94411@gmail.com">Copy email</button>
+        <span class="copied note" role="status" aria-live="polite"></span>
       </div>
+      <dl class="contact-list">
+        <div><dt class="note">Phone</dt><dd><a href="tel:+917671963088">+91 76719 63088</a></dd></div>
+        <div><dt class="note">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shruthi-arogyaswamy-844227222/" target="_blank" rel="noopener">Shruthi Arogyaswamy</a></dd></div>
+        <div class="print-only"><dt class="note">Portfolio</dt><dd><a href="https://sandeepsj.github.io/shruthi-portfolio/">sandeepsj.github.io/shruthi-portfolio</a></dd></div>
+      </dl>
+      <p><button class="chalk-btn ghost small" type="button" data-print>Download as PDF</button></p>
     </section>
+    </div>
   </main>
 
-  <footer class="footer row">
-    <span class="margin"></span>
-    <p class="page">© <span id="year">2026</span> Shruthi Arogyaswamy, Bangalore</p>
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Shruthi Arogyaswamy, Bangalore</p>
   </footer>
 
   <script src="script.js"></script>
