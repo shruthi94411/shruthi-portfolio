@@ -32,6 +32,10 @@
       <a href="#philosophy">Philosophy</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button type="button" class="sound js-only" id="sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="mute" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="sound-label">Turn sound on</span>
+    </button>
   </header>
 
   <main id="main">
@@ -64,13 +68,14 @@
         <button type="button" class="stick" style="--c:#F7E27A" data-chalk="#F7E27A" aria-pressed="false"><span class="sr">Yellow chalk</span></button>
         <button type="button" class="stick" style="--c:#F4A6B8" data-chalk="#F4A6B8" aria-pressed="false"><span class="sr">Pink chalk</span></button>
         <button type="button" class="stick" style="--c:#9FD3F2" data-chalk="#9FD3F2" aria-pressed="false"><span class="sr">Blue chalk</span></button>
-        <button type="button" class="duster" id="duster">Wipe the board</button>
-        <button type="button" class="done" id="done">Done</button>
+        <button type="button" class="duster" data-wipe>Wipe the board</button>
+        <button type="button" class="done" data-done>Done</button>
       </div>
       <p class="draw-hint js-only"><span class="fine">Pick up a chalk and draw anywhere on the board.</span><span class="coarse">Tap a chalk to draw. Tap Done to scroll.</span></p>
     </section>
 
     <div class="frame long">
+    <canvas class="draw" id="draw-long" aria-hidden="true"></canvas>
     <!-- ABOUT -->
     <section class="section" id="about" aria-labelledby="about-h">
       <h2 id="about-h" class="chalk">About me</h2>
@@ -315,6 +320,19 @@
     </section>
     </div>
   </main>
+
+  <!-- floating chalk tray: draw anywhere on the page -->
+  <div class="tray js-only" role="toolbar" aria-label="Chalk tray">
+    <button type="button" class="pick" data-pick><span class="pick-stick" aria-hidden="true"></span>Draw on the board</button>
+    <div class="tray-tools">
+      <button type="button" class="stick" style="--c:#F2F0E6" data-chalk="#F2F0E6" aria-pressed="true"><span class="sr">White chalk</span></button>
+      <button type="button" class="stick" style="--c:#F7E27A" data-chalk="#F7E27A" aria-pressed="false"><span class="sr">Yellow chalk</span></button>
+      <button type="button" class="stick" style="--c:#F4A6B8" data-chalk="#F4A6B8" aria-pressed="false"><span class="sr">Pink chalk</span></button>
+      <button type="button" class="stick" style="--c:#9FD3F2" data-chalk="#9FD3F2" aria-pressed="false"><span class="sr">Blue chalk</span></button>
+      <button type="button" class="duster" data-wipe>Wipe</button>
+      <button type="button" class="done" data-done>Done</button>
+    </div>
+  </div>
 
   <footer class="footer">
     <p>© <span id="year">2026</span> Shruthi Arogyaswamy, Bangalore</p>

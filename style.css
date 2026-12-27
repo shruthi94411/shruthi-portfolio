@@ -150,13 +150,13 @@ main { padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.5rem, 2vw, 1.5rem) 2rem; }
   font-size: clamp(3.25rem, 9vw, 8rem);
   line-height: 0.95; letter-spacing: 0.005em;
 }
-.name span { display: block; width: max-content; max-width: 100%; }
+.name > span { display: block; width: max-content; max-width: 100%; }
 .name .w2 { color: var(--yellow); }
 
-/* the one orchestrated moment: the name is written on the board */
-.js .name span { clip-path: inset(-10% 100% -10% 0); animation: write 1.1s steps(14, end) forwards; }
-.js .name .w2 { animation-delay: 0.9s; animation-duration: 1.5s; animation-timing-function: steps(20, end); }
-@keyframes write { to { clip-path: inset(-10% -2% -10% 0); } }
+/* the one orchestrated moment: the name is written on the board, letter by letter
+   (script.js splits it into .ch spans and plays a typewriter key for each) */
+.name .ch { opacity: 0; transition: opacity 140ms ease-out; }
+.name .ch.on { opacity: 1; }
 
 .hero-sub { margin-top: 1.5rem; max-width: 34ch; font-size: clamp(1.1875rem, 1.8vw, 1.375rem); color: var(--chalk); }
 .equation { margin-top: 1.25rem; color: var(--blue); font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
@@ -223,13 +223,56 @@ main { padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.5rem, 2vw, 1.5rem) 2rem; }
 }
 .duster:hover { transform: translateY(-3px); }
 .done { display: none; margin-left: 0; border-top-color: var(--yellow); }
+.drawing .done { display: inline-block; }
 
 /* on touch screens, the board only takes the chalk while drawing */
 @media (pointer: coarse) {
   .draw { pointer-events: none; }
   .drawing .draw { pointer-events: auto; }
-  .drawing .done { display: inline-block; }
 }
+
+/* the rest of the page is a board too: it takes the chalk once one is picked up */
+.frame.long > .draw { z-index: 5; pointer-events: none; }
+.drawing .frame.long > .draw { pointer-events: auto; }
+
+/* floating chalk tray, shown once the hero ledge has scrolled away */
+.tray {
+  position: fixed; right: clamp(0.5rem, 2vw, 1.25rem); bottom: clamp(0.5rem, 2vw, 1.25rem); z-index: 40;
+  display: none; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end;
+  max-width: calc(100vw - 1rem); padding: 0.5rem 0.75rem;
+  background: linear-gradient(#8B5A34, #6B4326);
+  border: 2px solid var(--wood-2); border-radius: 10px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
+}
+.ledge-off .tray { display: flex; }
+.tray-tools { display: none; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.drawing .tray-tools { display: flex; }
+.drawing .pick { display: none; }
+.tray .stick { width: 44px; height: 14px; }
+.tray .duster, .tray .done { margin-left: 0; font-size: 1.0625rem; }
+.pick {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0.4rem;
+  font-family: var(--hand); font-size: 1.1875rem; color: var(--chalk);
+  background: none; border: 0; cursor: pointer;
+}
+.pick-stick { width: 34px; height: 11px; border-radius: 3px 6px 6px 3px; background: linear-gradient(var(--chalk), #BDBBB2); transform: rotate(-12deg); transition: transform 160ms var(--ease); }
+.pick:hover { color: var(--yellow); }
+.pick:hover .pick-stick { transform: rotate(-22deg) translateY(-2px); }
+
+/* sound switch in the top bar */
+.sound {
+  display: inline-flex; align-items: center; gap: 0.4rem; order: 3;
+  padding: 0.2rem 0.7rem; font-family: var(--hand); font-size: 1.125rem; color: var(--chalk-2);
+  background: none; border: 2px solid rgb(201 211 203 / 0.35);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; cursor: pointer;
+}
+.sound svg { width: 1.2rem; height: 1.2rem; }
+.sound .mute { display: none; }
+.sound[aria-pressed="false"] .waves { display: none; }
+.sound[aria-pressed="false"] .mute { display: inline; }
+.sound:hover { color: var(--yellow); border-color: var(--yellow); }
+.sound[aria-pressed="true"] { color: var(--yellow); }
+.timetable nav { margin-left: auto; }
 
 /* ---------- sections on the long board ---------- */
 
@@ -407,7 +450,8 @@ h2 {
 @media (max-width: 680px) {
   body { font-size: 1.0625rem; }
   .timetable { padding-block: 0.4rem; gap: 0.1rem 1rem; }
-  .timetable nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; }
+  .sound { order: 0; margin-left: auto; font-size: 1rem; padding: 0.1rem 0.6rem; }
+  .timetable nav { order: 3; margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; }
   .timetable nav a { font-size: 1.125rem; white-space: nowrap; }
   .hero { min-height: 0; padding-bottom: 7.5rem; }
   .hero-inner { grid-template-columns: 1fr; padding-top: 2rem; }
@@ -424,7 +468,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .name span { animation: none; clip-path: none; }
+  .name .ch { opacity: 1; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
 
@@ -435,12 +479,12 @@ h2 {
   html { font-size: 11.5px; }
   body, main, .frame { background: #fff !important; color: #111 !important; }
   .frame { border: 0; outline: 0; box-shadow: none; max-width: none; }
-  .footer, .timetable, .skip, .draw, .ledge, .draw-hint, .hero-actions, .section-note, #reveal-all, [data-print], [data-copy], .show { display: none !important; }
+  .footer, .timetable, .skip, .draw, .ledge, .tray, .sound, .draw-hint, .hero-actions, .section-note, #reveal-all, [data-print], [data-copy], .show { display: none !important; }
   .print-only { display: grid !important; }
   .chalk { filter: none; text-shadow: none; }
   .hero { min-height: 0; padding-bottom: 0; }
   .hero-inner { padding: 0 0 1.5rem; grid-template-columns: 1fr 9rem; }
-  .js .name span { animation: none; clip-path: none; }
+  .name .ch { opacity: 1 !important; }
   .name, .name .w2, h2, .signature, .email, .job-title, .letter-big { color: #111 !important; filter: none; }
   .note, .equation, .job-when, .contact-list dt, .focus .note { color: #444 !important; }
   .hero-sub, .job-role, .visits dd, .focus, .contact-lead, .letter, .q .a, .about-text { color: #111 !important; }

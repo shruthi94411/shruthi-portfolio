@@ -150,4 +150,6 @@ Motion   name writes in once (1.6s); hover lifts pinned paper by 2px
 | 2026-12-22 | Each `.row` carries its own ruling; every line-height is a multiple of `--line` per breakpoint | Text must sit on the ruled lines, and per-row ruling stops small drifts from adding up |
 | 2026-12-22 | Name sizes are fixed per breakpoint (2.75 / 3.75 / 5.5 / 7.25rem), not fluid; the photo sits beside the name from 1100px up | Fluid sizes broke the line grid; checked to fit at 360–1600px |
 | 2026-12-22 | Below 720px the margin collapses to a rule at the left edge, and margin facts become a line above each entry | No room for a margin column on phones |
-| 2026-12-27 | Shruthi chose the Blackboard variation (03) out of 10; built it into the full site | She found the exercise book too basic and asked for interactivity |
+| 2026-12-27 | Shruthi chose the Blackboard variation (03) out of 10; built it into the full site | The exercise book felt too basic; Shruthi asked for interactivity |
+| 2026-12-27 | Sound: a typewriter key per letter of the name, chalk scratch that follows drawing speed, and a switch in the top bar | Requested by Shruthi. Synthesised with Web Audio; browsers mute it until the first click or tap |
+| 2026-12-27 | Drawing works on the whole page, through a floating chalk tray | Requested by Shruthi. Text and buttons stay usable until a chalk is picked up |
