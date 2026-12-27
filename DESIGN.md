@@ -153,3 +153,4 @@ Motion   name writes in once (1.6s); hover lifts pinned paper by 2px
 | 2026-12-27 | Shruthi chose the Blackboard variation (03) out of 10; built it into the full site | The exercise book felt too basic; Shruthi asked for interactivity |
 | 2026-12-27 | Sound: a typewriter key per letter of the name, chalk scratch that follows drawing speed, and a switch in the top bar | Requested by Shruthi. Synthesised with Web Audio; browsers mute it until the first click or tap |
 | 2026-12-27 | Drawing works on the whole page, through a floating chalk tray | Requested by Shruthi. Text and buttons stay usable until a chalk is picked up |
+| 2026-12-27 | Sound shows as on by default; the first click or tap retypes the name with sound | Requested by Shruthi. Browsers block audio before that first interaction |

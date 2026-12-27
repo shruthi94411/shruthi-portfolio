@@ -9,13 +9,16 @@
 
   /* ---------- sound: synthesised in the browser, no audio files ----------
      Browsers keep sound off until the visitor first clicks, taps or types,
-     so nothing is heard before that. The top-bar switch shows what you hear. */
+     so sound is on by default and starts at that first click, which also
+     retypes the name so it can be heard. The top-bar switch turns it off. */
   const sound = (() => {
     const AC = window.AudioContext || window.webkitAudioContext;
     let wanted = true;
     try { wanted = localStorage.getItem('sound') !== 'off'; } catch { /* storage blocked */ }
     let ac = null, out = null, noise = null, chalkGain = null, chalkBand = null, chalkSrc = null;
     const btn = $('#sound');
+    let heard = false, onLink = false;
+    const heroInView = () => $('.hero').getBoundingClientRect().bottom > innerHeight * 0.4;
 
     function grainyNoise(a) {
       // 2 s of noise with sparse bright grains: chalk crackle and key clicks
@@ -29,6 +32,11 @@
         ac = new AC();
         out = ac.createGain(); out.gain.value = 0.7; out.connect(ac.destination);
         noise = grainyNoise(ac);
+        ac.addEventListener('statechange', () => {
+          if (!live() || heard) return;
+          heard = true;
+          if (!typing && !onLink && heroInView()) writeName();
+        });
       }
       if (ac.state === 'suspended') ac.resume().then(show, show);
       return ac;
@@ -36,9 +44,9 @@
     const live = () => wanted && ac && ac.state === 'running';
     function show() {
       if (!btn) return;
-      const on = live();
+      const on = Boolean(wanted && AC);
       btn.setAttribute('aria-pressed', String(on));
-      $('.sound-label', btn).textContent = on ? 'Sound on' : wanted && AC ? 'Turn sound on' : 'Sound off';
+      $('.sound-label', btn).textContent = on ? 'Sound on' : 'Sound off';
     }
 
     function burst(t, freq, q, peak, len) {
@@ -97,7 +105,7 @@
 
     // the first click, tap or key press lets the browser start sound
     // (not on the switch itself: its own click handler decides)
-    const unlock = (e) => { if (e.target.closest?.('#sound')) return; if (wanted) start(); show(); };
+    const unlock = (e) => { if (e.target.closest?.('#sound')) return; onLink = Boolean(e.target.closest?.('a')); if (wanted) start(); show(); };
     ['pointerdown', 'pointerup', 'keydown'].forEach((t) => addEventListener(t, unlock, { capture: true, passive: true }));
 
     btn?.addEventListener('click', () => {
@@ -106,10 +114,7 @@
       try { localStorage.setItem('sound', wanted ? 'on' : 'off'); } catch { /* storage blocked */ }
       if (wanted) start(); else lift();
       show();
-      if (turningOn) {
-        const r = $('.hero').getBoundingClientRect();
-        if (r.bottom > innerHeight * 0.4) writeName(); // replay the name so it can be heard
-      }
+      if (live() && heroInView()) { heard = true; writeName(); } // replay it with sound
     });
     if (wanted) start(); // works straight away where the browser already trusts this site
     show();
@@ -131,10 +136,11 @@
       word.append(s); letters.push(s);
     });
   });
-  let run = 0;
+  let run = 0, typing = false;
   function writeName() {
     const me = ++run;
     if (reduce) { letters.forEach((l) => l.classList.add('on')); return; }
+    typing = true;
     letters.forEach((l) => l.classList.remove('on'));
     let t = 350;
     letters.forEach((l, k) => {
@@ -143,6 +149,7 @@
         if (me !== run) return;
         l.classList.add('on');
         sound.key();
+        if (k === letters.length - 1) typing = false;
         if (k === letters.length - 1) setTimeout(() => me === run && sound.bell(), 220);
       }, t);
     });
